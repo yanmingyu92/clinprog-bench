@@ -171,6 +171,31 @@ def test_reference_baseline_t3_output(tmp_path: Path) -> None:
     assert json.loads(sub.outputs["extraction.json"]) == {"variables": []}
 
 
+def test_t2_instruction_uses_gold_severity_vocabulary(tmp_path: Path) -> None:
+    """The adapter must ask for the severity vocabulary the gold files use."""
+    from clinprog_bench.runners.adapters._base import build_user_message
+
+    task = _make_task(category="T2", task_id="T2.1.test.001", scorer_name="log_review")
+    message = build_user_message(task, tmp_path, 1024)
+
+    assert '"high|medium|low"' in message
+    assert "error|warning|info" not in message
+    assert '{"issues": [' in message
+
+
+def test_t3_instruction_matches_gold_shape(tmp_path: Path) -> None:
+    """T3 gold is keyed by variables/parameters/domains; no severity involved."""
+    from clinprog_bench.runners.adapters._base import build_user_message
+
+    task = _make_task(
+        category="T3", task_id="T3.1.test.001", scorer_name="spec_extract"
+    )
+    message = build_user_message(task, tmp_path, 1024)
+
+    assert '{"variables": [...]}' in message
+    assert "severity" not in message
+
+
 def test_reference_baseline_t5_output(tmp_path: Path) -> None:
     """T5 baseline should produce empty patch."""
     adapter = ReferenceBaseline()
