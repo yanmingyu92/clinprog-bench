@@ -34,7 +34,11 @@ from clinprog_bench.scorers._utils import (
 from clinprog_bench.scorers.codegen import CodegenScorer
 from clinprog_bench.scorers.debug import DebugScorer
 from clinprog_bench.scorers.doc import DocScorer
-from clinprog_bench.scorers.log_review import LogReviewScorer
+from clinprog_bench.scorers.log_review import (
+    SEVERITY_VOCABULARY,
+    LogReviewScorer,
+    normalize_severity,
+)
 from clinprog_bench.scorers.spec_extract import SpecExtractScorer
 
 # ======================================================================
@@ -483,6 +487,181 @@ class TestLogReviewScorer:
         result = scorer.score(task, gold_json, str(gold_dir))
 
         assert result.primary_metric == 1.0
+
+
+class TestSeverityNormalization:
+    """Severity vocabulary alignment between adapter, gold and scorer (#1)."""
+
+    def test_gold_vocabulary_unchanged(self) -> None:
+        for sev in ("high", "medium", "low"):
+            assert normalize_severity(sev) == sev
+
+    def test_aliases_map_to_gold_vocabulary(self) -> None:
+        assert normalize_severity("critical") == "high"
+        assert normalize_severity("error") == "high"
+        assert normalize_severity("warning") == "medium"
+        assert normalize_severity("info") == "low"
+        assert normalize_severity("High") == "high"
+        assert normalize_severity(" ERROR ") == "high"
+
+    def test_unknown_value_is_kept_and_does_not_crash(self) -> None:
+        assert normalize_severity("severe") == "severe"
+        assert normalize_severity("blocker-ish") == "blocker-ish"
+        assert normalize_severity(3) == "3"
+        assert normalize_severity("") == ""
+
+    def test_aliases_cover_every_canonical_level(self) -> None:
+        from clinprog_bench.scorers.log_review import SEVERITY_ALIASES
+
+        assert set(SEVERITY_ALIASES.values()) == set(SEVERITY_VOCABULARY)
+
+
+def _t2_score(tmp_path: Path, gold_data: dict, sub_data: dict, **params: Any) -> Score:
+    gold_dir = tmp_path / "gold"
+    gold_dir.mkdir(exist_ok=True)
+    (gold_dir / "expected_output.json").write_text(
+        json.dumps(gold_data), encoding="utf-8"
+    )
+    oracle_params = {
+        "slots": ["issues[].severity", "issues[].category"],
+        "match_mode": "superset",
+    }
+    oracle_params.update(params)
+    task = _make_task(
+        category="T2",
+        task_id="T2.1.test.001",
+        scorer_name="log_review",
+        oracle_params=oracle_params,
+    )
+    return LogReviewScorer().score(task, json.dumps(sub_data), str(gold_dir))
+
+
+class TestLogReviewSeverityVocabulary:
+    GOLD = {
+        "issues": [
+            {"severity": "high", "category": "data_integrity"},
+            {"severity": "medium", "category": "compliance"},
+            {"severity": "low", "category": "documentation"},
+        ]
+    }
+
+    def test_adapter_vocabulary_now_matches_gold(self, tmp_path: Path) -> None:
+        """error|warning|info submission against high|medium|low gold -> F1=1."""
+        sub = {
+            "issues": [
+                {"severity": "error", "category": "data_integrity"},
+                {"severity": "warning", "category": "compliance"},
+                {"severity": "info", "category": "documentation"},
+            ]
+        }
+        result = _t2_score(tmp_path, self.GOLD, sub, match_mode="exact")
+
+        assert result.primary_metric == 1.0
+        assert result.pass_flag is True
+        assert result.secondary_metrics["fn"] == 0.0
+        assert result.secondary_metrics["fp"] == 0.0
+
+    def test_critical_maps_to_high(self, tmp_path: Path) -> None:
+        sub = {"issues": [{"severity": "critical", "category": "data_integrity"}]}
+        result = _t2_score(tmp_path, self.GOLD, sub)
+
+        assert result.secondary_metrics["tp"] == 1.0
+
+    def test_same_vocabulary_matching_unchanged(self, tmp_path: Path) -> None:
+        result = _t2_score(tmp_path, self.GOLD, self.GOLD, match_mode="exact")
+
+        assert result.primary_metric == 1.0
+        assert result.secondary_metrics["tp"] == 3.0
+        assert result.secondary_metrics["fp"] == 0.0
+        assert result.secondary_metrics["fn"] == 0.0
+        for slot in ("issues[].severity", "issues[].category"):
+            assert result.secondary_metrics[slot] == 1.0
+
+    def test_severity_mismatch_still_counts(self, tmp_path: Path) -> None:
+        """A genuinely different level (low vs high) must not be collapsed."""
+        gold = {"issues": [{"severity": "high", "category": "data_integrity"}]}
+        sub = {"issues": [{"severity": "low", "category": "data_integrity"}]}
+        result = _t2_score(tmp_path, gold, sub, match_mode="exact")
+
+        assert result.primary_metric == 0.0
+
+    def test_gold_in_adapter_vocabulary_is_normalised_too(self, tmp_path: Path) -> None:
+        gold = {
+            "issues": [
+                {"severity": "error", "category": "data_integrity"},
+                {"severity": "warning", "category": "compliance"},
+                {"severity": "info", "category": "documentation"},
+            ]
+        }
+        result = _t2_score(tmp_path, gold, self.GOLD, match_mode="exact")
+
+        assert result.primary_metric == 1.0
+
+    def test_unknown_severity_does_not_crash(self, tmp_path: Path) -> None:
+        sub = {
+            "issues": [
+                {"severity": "severe", "category": "data_integrity"},
+                {"severity": "MEDIUM", "category": "compliance"},
+                {"category": "documentation"},
+            ]
+        }
+        result = _t2_score(tmp_path, self.GOLD, sub, match_mode="exact")
+
+        assert result.secondary_metrics["tp"] == 1.0
+        assert result.secondary_metrics["fp"] == 1.0
+        assert result.secondary_metrics["fn"] == 2.0
+
+    def test_unknown_severity_matches_itself(self, tmp_path: Path) -> None:
+        gold = {"issues": [{"severity": "severe", "category": "x"}]}
+        sub = {"issues": [{"severity": "Severe", "category": "X"}]}
+        result = _t2_score(tmp_path, gold, sub, match_mode="exact")
+
+        assert result.primary_metric == 1.0
+
+    def test_gold_self_score_unchanged_across_all_t2_golds(
+        self, tmp_path: Path
+    ) -> None:
+        """Normalisation must not change how any real T2 gold scores against itself.
+
+        Compared against a reference built from the raw, un-normalised tuples.
+        """
+        project_root = Path(__file__).resolve().parent.parent
+        for task_file in sorted((project_root / "tasks" / "T2_review").glob("*.json")):
+            with open(task_file) as f:
+                task = TaskSpec.model_validate(json.load(f))
+            gold_dir = project_root / "gold" / task.task_id
+            gold_text = (gold_dir / "expected_output.json").read_text(encoding="utf-8")
+
+            result = LogReviewScorer().score(task, gold_text, str(gold_dir))
+
+            raw: set[tuple[str, str]] = set()
+            for items in json.loads(gold_text).values():
+                if isinstance(items, list):
+                    for item in items:
+                        if isinstance(item, dict):
+                            sev = str(item.get("severity", "")).lower().strip()
+                            cat = str(item.get("category", "")).lower().strip()
+                            if sev and cat:
+                                raw.add((sev, cat))
+            tp, fp, fn = LogReviewScorer._compute_confusion(raw, raw, "exact")
+            expected = compute_f1(tp, fp, fn)
+
+            assert result.primary_metric == expected, task.task_id
+
+    def test_t2_1_golds_self_score_perfectly(self, tmp_path: Path) -> None:
+        """The 25 T2.1 golds (high|medium|low) must still score 1.0 against themselves."""
+        project_root = Path(__file__).resolve().parent.parent
+        for task_file in sorted((project_root / "tasks" / "T2_review").glob("*.json")):
+            with open(task_file) as f:
+                task = TaskSpec.model_validate(json.load(f))
+            if not task.task_id.startswith("T2.1."):
+                continue
+            gold_dir = project_root / "gold" / task.task_id
+            gold_text = (gold_dir / "expected_output.json").read_text(encoding="utf-8")
+
+            result = LogReviewScorer().score(task, gold_text, str(gold_dir))
+
+            assert result.primary_metric == 1.0, task.task_id
 
 
 # ======================================================================

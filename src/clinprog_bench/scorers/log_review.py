@@ -24,6 +24,44 @@ _T2_KEYS = ["review.json"]
 # Known array field names in T2 JSON outputs.
 _ISSUE_ARRAY_FIELDS = ["issues", "discrepancies", "findings"]
 
+# Canonical severity vocabulary used by the T2 gold files.
+SEVERITY_VOCABULARY: tuple[str, ...] = ("high", "medium", "low")
+
+# Single source of truth mapping every accepted severity label onto the gold
+# vocabulary. Applied identically to gold and submission values before the
+# (severity, category) tuples are compared, so a submission written in the
+# conventional error|warning|info vocabulary scores the same as one written
+# in high|medium|low.
+SEVERITY_ALIASES: dict[str, str] = {
+    "critical": "high",
+    "error": "high",
+    "fatal": "high",
+    "blocker": "high",
+    "high": "high",
+    "warning": "medium",
+    "warn": "medium",
+    "moderate": "medium",
+    "medium": "medium",
+    "info": "low",
+    "note": "low",
+    "minor": "low",
+    "low": "low",
+}
+
+
+def normalize_severity(value: Any) -> str:
+    """Map a raw severity label onto the gold vocabulary ``high|medium|low``.
+
+    Values already in the gold vocabulary are returned unchanged. Known
+    synonyms (``critical|error -> high``, ``warning -> medium``,
+    ``info -> low``) are mapped to their canonical level. Any other
+    non-empty string is kept as-is (lowercased and stripped) so that an
+    unrecognised vocabulary still matches itself on both sides instead of
+    crashing or being silently promoted; an empty value stays empty.
+    """
+    raw = str(value).lower().strip()
+    return SEVERITY_ALIASES.get(raw, raw)
+
 
 class LogReviewScorer(BaseScorer):
     """Scorer for T2 code review tasks.
@@ -159,7 +197,12 @@ class LogReviewScorer(BaseScorer):
 
     @staticmethod
     def _extract_issue_tuples(data: dict[str, Any]) -> set[tuple[str, str]]:
-        """Extract (severity, category) tuples from a review JSON."""
+        """Extract (severity, category) tuples from a review JSON.
+
+        Severities are normalised through ``SEVERITY_ALIASES`` for both gold
+        and submissions, so the returned tuples always use the canonical
+        ``high|medium|low`` vocabulary (see ``normalize_severity``).
+        """
         tuples: set[tuple[str, str]] = set()
 
         for field in _ISSUE_ARRAY_FIELDS:
@@ -167,7 +210,7 @@ class LogReviewScorer(BaseScorer):
             if isinstance(items, list):
                 for item in items:
                     if isinstance(item, dict):
-                        severity = str(item.get("severity", "")).lower().strip()
+                        severity = normalize_severity(item.get("severity", ""))
                         category = str(item.get("category", "")).lower().strip()
                         if severity and category:
                             tuples.add((severity, category))
@@ -194,4 +237,9 @@ class LogReviewScorer(BaseScorer):
         return tp, fp, fn
 
 
-__all__ = ["LogReviewScorer"]
+__all__ = [
+    "SEVERITY_ALIASES",
+    "SEVERITY_VOCABULARY",
+    "LogReviewScorer",
+    "normalize_severity",
+]

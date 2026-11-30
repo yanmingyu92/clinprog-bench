@@ -31,8 +31,11 @@ OUTPUT_KEY_BY_KIND: dict[str, str] = {
 CATEGORY_INSTRUCTIONS: dict[str, str] = {
     "T1": "Return ONLY the source code. No prose, no markdown fence.",
     "T2": (
-        'Return ONLY a JSON object of the form {"issues": [{"line": int, '
-        '"severity": "error|warning|info", "category": str, "message": str}]}.'
+        'Return ONLY a JSON object of the form {"issues": [{"severity": '
+        '"high|medium|low", "category": str, "description": str, ...}]}. Use '
+        "the array key and field names requested in the task prompt (for "
+        'example "findings"); "severity" MUST be one of "high", "medium" or '
+        '"low". No prose.'
     ),
     "T3": (
         'Return ONLY a JSON object of the form {"variables": [...]} or '
