@@ -18,7 +18,7 @@ ClinProg-Bench provides 250 expert-curated tasks across 5 categories, grounded i
 | Category | Name | Tasks | Output Kind | Oracle | Scorer |
 |----------|------|-------|-------------|--------|--------|
 | **T1** | Code Generation | 60 | SAS / R / Python program | `slot_fill` | `codegen` |
-| **T2** | Code Review | 50 | JSON (issues) | `slot_fill` | `log_review` |
+| **T2** | Code Review | 50 | JSON (`issues[]` for T2.1; per-task findings array for T2.2) | `slot_fill` | `log_review` |
 | **T3** | Spec Interpretation | 50 | JSON (variables) | `slot_fill` | `spec_extract` |
 | **T4** | Documentation | 40 | Text | `slot_fill` | `doc` |
 | **T5** | Debugging | 50 | Patch (unified diff) | `patch_apply` | `debug` |

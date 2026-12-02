@@ -35,7 +35,7 @@
 | Category | Subcategory | Tasks | Output kind | Oracle type | Scorer |
 |---|---|---|---|---|---|
 | T1 Code Generation | T1.1 SDTM (22), T1.2 ADaM (18), T1.3 TLF (20) | 60 | `sas_program` / `r_program` / `python_program` | `slot_fill` | `codegen` |
-| T2 Code Review | T2.1 program review (25), T2.2 validation review (25) | 50 | `json` | `set_match` / `confusion_matrix` | `log_review` |
+| T2 Code Review | T2.1 program review (25), T2.2 validation review (25) | 50 | `json` | `slot_fill` | `log_review` |
 | T3 Spec Interpretation | T3.1 SDTM extract (21), T3.2 ADaM extract (18), T3.3 TLF spec (11) | 50 | `json` | `set_match` | `spec_extract` |
 | T4 Documentation | T4.1 TLF (16), T4.2 dataset card (13), T4.3 synopsis (11) | 40 | `text` | `slot_fill` | `doc` |
 | T5 Debugging | T5.1 SDTM (17), T5.2 ADaM (17), T5.3 TLF (16) | 50 | `patch` (unified diff) | `patch_apply` | `debug` |

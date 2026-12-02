@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from clinprog_bench.runners import BaseAdapter, Submission
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+from clinprog_bench.runners.adapters._base import LLMAdapterBase
 from clinprog_bench.runners.reference_baseline import ReferenceBaseline
 from clinprog_bench.schema import (
     Category,
@@ -22,6 +24,7 @@ from clinprog_bench.schema import (
     TaskInputs,
     TaskSpec,
 )
+from clinprog_bench.scorers.spec_extract import SpecExtractScorer
 
 _SCORER_MAP: dict[Category, ScorerName] = {
     "T1": "codegen",
@@ -45,6 +48,7 @@ def _make_task(
     task_id: str = "T1.1.adsl.001",
     output_kind: OutputKind | None = None,
     scorer_name: ScorerName | None = None,
+    oracle_params: dict[str, Any] | None = None,
 ) -> TaskSpec:
     if scorer_name is None:
         scorer_name = _SCORER_MAP[category]
@@ -73,7 +77,8 @@ def _make_task(
             kind=output_kind,
             gold_path=f"gold/{task_id}/",
             oracle=Oracle(
-                type="slot_fill", params={"slots": ["test_slot"], "match_mode": "exact"}
+                type="slot_fill",
+                params=oracle_params or {"slots": ["test_slot"], "match_mode": "exact"},
             ),
         ),
         scoring=Scoring(scorer=scorer_name, weight=1.0),
@@ -194,6 +199,90 @@ def test_t3_instruction_matches_gold_shape(tmp_path: Path) -> None:
 
     assert '{"variables": [...]}' in message
     assert "severity" not in message
+
+
+class _StaticAdapter(LLMAdapterBase):
+    """LLM adapter whose model always answers with *text*."""
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+    def _chat(self, system: str, user: str) -> tuple[str, dict[str, str]]:
+        return self.text, {}
+
+
+def test_llm_adapter_t3_writes_extraction_json(tmp_path: Path) -> None:
+    """T3 output must land under extraction.json (contract.md section 3.1).
+
+    T2 and T3 share output kind "json"; keying by kind wrote T3 under
+    review.json and the T3 scorer only found it through a first-value
+    fallback.
+    """
+    text = json.dumps({"variables": [{"variable_name": "USUBJID"}]})
+    for task_id, scorer in (
+        ("T3.1.test.001", "spec_extract"),
+        ("T3.2.test.001", "spec_extract"),
+    ):
+        task = _make_task(category="T3", task_id=task_id, scorer_name=scorer)
+        sub = _StaticAdapter(text).run(task, tmp_path)
+        assert list(sub.outputs) == ["extraction.json"], task_id
+        assert json.loads(sub.outputs["extraction.json"]) == json.loads(text)
+
+
+def test_llm_adapter_t2_writes_review_json(tmp_path: Path) -> None:
+    text = json.dumps({"issues": []})
+    task = _make_task(category="T2", task_id="T2.2.test.001", scorer_name="log_review")
+    sub = _StaticAdapter(text).run(task, tmp_path)
+    assert list(sub.outputs) == ["review.json"]
+
+
+def test_output_key_by_kind_unchanged_for_non_json() -> None:
+    from clinprog_bench.runners.adapters._base import output_key
+
+    for category, kind, key in (
+        ("T1", "sas_program", "main.sas"),
+        ("T1", "r_program", "main.R"),
+        ("T1", "python_program", "main.py"),
+        ("T4", "text", "document.md"),
+        ("T5", "patch", "patch.diff"),
+    ):
+        task = _make_task(
+            category=category,
+            task_id=f"{category}.1.test.001",
+            output_kind=kind,
+        )
+        assert output_key(task) == key, kind
+
+
+def test_t3_review_json_output_is_not_scored_via_fallback(tmp_path: Path) -> None:
+    """A mis-keyed T3 output must not be scored through the first-value fallback.
+
+    Before the fix the adapter wrote T3 under review.json; the T3 scorer
+    only found it because extract_content falls back to the first value.
+    With any other key ahead of it, scoring silently depends on ordering.
+    """
+    gold_dir = tmp_path / "gold"
+    gold_dir.mkdir()
+    gold = json.dumps({"variables": [{"variable_name": "USUBJID"}]})
+    (gold_dir / "expected_output.json").write_text(gold, encoding="utf-8")
+
+    task = _make_task(
+        category="T3",
+        task_id="T3.1.test.001",
+        scorer_name="spec_extract",
+        oracle_params={"slots": ["variables[].variable_name"], "match_mode": "exact"},
+    )
+    miskeyed = {
+        "metadata.json": json.dumps({"tool_calls": 3}),
+        "review.json": gold,
+    }
+    assert "extraction.json" not in miskeyed
+
+    result = SpecExtractScorer().score(task, miskeyed, str(gold_dir))
+    assert result.primary_metric == 0.0
+
+    keyed = {"extraction.json": gold, "metadata.json": "{}"}
+    assert SpecExtractScorer().score(task, keyed, str(gold_dir)).primary_metric == 1.0
 
 
 def test_reference_baseline_t5_output(tmp_path: Path) -> None:
