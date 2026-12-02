@@ -79,9 +79,18 @@ def parse_json_path(data: dict[str, Any], path: str) -> list[str]:
     - ``"field"`` -- simple field lookup.
     - ``"field[].subfield"`` -- iterate array and collect sub-field values.
     - ``"field1.field2"`` -- nested field lookup.
+
+    ``"field[].*"`` is *not* a path: there is no single value to collect, and
+    returning ``[]`` silently would make every comparison vacuously true. It
+    is rejected with ``ValueError``; callers that accept wildcard slots must
+    expand them first (see ``LogReviewScorer._expand_wildcard_slots``).
     """
     parts = path.split(".")
     current: Any = data
+
+    if "*" in parts:
+        msg = f"Wildcard slot paths are not supported: {path!r}"
+        raise ValueError(msg)
 
     for i, part in enumerate(parts):
         if current is None:
