@@ -1,13 +1,22 @@
 """Log review scorer for T2 tasks.
 
 Computes a TP / FP / FN confusion matrix by matching agent-reported
-issues against gold issues using (severity, category) tuples, then
-derives F1 as the primary metric.
+findings against gold findings, then derives F1 as the primary metric.
+
+The key used for matching follows the arrays named in the task's
+``params.slots``. T2.1 items (``issues[]`` with ``severity`` and
+``category``) are keyed on ``(severity, category)``. T2.2 validation
+items (``findings``, ``alignment_checks``, ``coding_issues``,
+``discrepancies``, ``gaps``) carry no ``category`` and are keyed on all
+of their scalar fields, with severity normalised.
 """
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Sequence
 
 from clinprog_bench.scorers import BaseScorer, Score
 from clinprog_bench.scorers._utils import (
@@ -21,8 +30,15 @@ from clinprog_bench.scorers._utils import (
 # Submission output keys for T2 tasks.
 _T2_KEYS = ["review.json"]
 
-# Known array field names in T2 JSON outputs.
+# Default array field names in T2 JSON outputs, used when the task's slots
+# name no array (T2.1 without slots, confusion_matrix path).
 _ISSUE_ARRAY_FIELDS = ["issues", "discrepancies", "findings"]
+
+# Wildcard suffix in a slot path: ``arr[].*`` names every scalar field.
+_WILDCARD_SLOT_SUFFIX = "[].*"
+
+# Scalar field types that can take part in a key tuple.
+_SCALAR_TYPES = (str, int, float, bool)
 
 # Canonical severity vocabulary used by the T2 gold files.
 SEVERITY_VOCABULARY: tuple[str, ...] = ("high", "medium", "low")
@@ -118,9 +134,8 @@ class LogReviewScorer(BaseScorer):
                 primary_metric=0.0,
             )
 
-        # Extract (severity, category) tuples from gold and submission
-        gold_tuples = self._extract_issue_tuples(gold_data)
-        sub_tuples = self._extract_issue_tuples(sub_data)
+        gold_tuples = self._extract_issue_tuples(gold_data, slots)
+        sub_tuples = self._extract_issue_tuples(sub_data, slots)
 
         tp, fp, fn = self._compute_confusion(sub_tuples, gold_tuples, match_mode)
         f1 = compute_f1(tp, fp, fn)
@@ -136,9 +151,14 @@ class LogReviewScorer(BaseScorer):
             "fn": float(fn),
         }
 
-        for slot in slots:
+        # ``arr[].*`` is not a path parse_json_path understands: expand it to
+        # the scalar fields the gold items actually carry.
+        for slot in self._expand_wildcard_slots(slots, gold_data):
             gold_vals = set(parse_json_path(gold_data, slot))
             sub_vals = set(parse_json_path(sub_data, slot))
+            if slot.endswith(".severity"):
+                gold_vals = {normalize_severity(v) for v in gold_vals}
+                sub_vals = {normalize_severity(v) for v in sub_vals}
             if match_mode == "superset":
                 secondary[slot] = 1.0 if gold_vals.issubset(sub_vals) else 0.0
             else:
@@ -196,16 +216,61 @@ class LogReviewScorer(BaseScorer):
     # ------------------------------------------------------------------
 
     @staticmethod
-    def _extract_issue_tuples(data: dict[str, Any]) -> set[tuple[str, str]]:
-        """Extract (severity, category) tuples from a review JSON.
+    def _issue_arrays(slots: Sequence[str] | None) -> list[str]:
+        """Array names named by *slots* (``arr[].field``), in first-seen order.
 
-        Severities are normalised through ``SEVERITY_ALIASES`` for both gold
-        and submissions, so the returned tuples always use the canonical
-        ``high|medium|low`` vocabulary (see ``normalize_severity``).
+        Falls back to ``_ISSUE_ARRAY_FIELDS`` when *slots* is empty or None.
         """
-        tuples: set[tuple[str, str]] = set()
+        if not slots:
+            return list(_ISSUE_ARRAY_FIELDS)
+        named = [slot.split("[]")[0] for slot in slots if "[]" in slot]
+        return list(dict.fromkeys(named)) or list(_ISSUE_ARRAY_FIELDS)
 
-        for field in _ISSUE_ARRAY_FIELDS:
+    @staticmethod
+    def _expand_wildcard_slots(
+        slots: Iterable[str], gold_data: dict[str, Any]
+    ) -> list[str]:
+        """Replace ``arr[].*`` with ``arr[].<field>`` for each scalar gold field.
+
+        Every other slot is passed through unchanged. A wildcard whose array
+        is missing from the gold expands to nothing.
+        """
+        out: list[str] = []
+        for slot in slots:
+            if not slot.endswith(_WILDCARD_SLOT_SUFFIX):
+                out.append(slot)
+                continue
+            array = slot[: -len(_WILDCARD_SLOT_SUFFIX)]
+            items = gold_data.get(array)
+            fields: list[str] = []
+            for item in items if isinstance(items, list) else []:
+                if isinstance(item, dict):
+                    for key, val in item.items():
+                        if isinstance(val, _SCALAR_TYPES) and key not in fields:
+                            fields.append(key)
+            out.extend(f"{array}[].{key}" for key in fields)
+        return out
+
+    @classmethod
+    def _extract_issue_tuples(
+        cls,
+        data: dict[str, Any],
+        slots: Sequence[str] | None = None,
+    ) -> set[tuple[Any, ...]]:
+        """Extract the key tuple of every finding in a review JSON.
+
+        Items carrying both ``severity`` and ``category`` (every T2.1 gold
+        item) are keyed on ``(severity, category)``, with the severity
+        normalised through ``SEVERITY_ALIASES`` on both sides.
+
+        When *slots* is given (slot_fill path), any other item is keyed on
+        all of its scalar ``(field, value)`` pairs, so T2.2 shapes such as
+        ``findings[{check, status, detail}]`` are scoreable. Without *slots*
+        (confusion_matrix path) such items are ignored, as before.
+        """
+        tuples: set[tuple[Any, ...]] = set()
+
+        for field in cls._issue_arrays(slots):
             items = data.get(field)
             if isinstance(items, list):
                 for item in items:
@@ -214,16 +279,31 @@ class LogReviewScorer(BaseScorer):
                         category = str(item.get("category", "")).lower().strip()
                         if severity and category:
                             tuples.add((severity, category))
+                        elif slots is not None:
+                            row = tuple(
+                                (key, cls._normalize_field(key, val))
+                                for key, val in sorted(item.items())
+                                if isinstance(val, _SCALAR_TYPES)
+                            )
+                            if row:
+                                tuples.add(row)
 
         return tuples
 
     @staticmethod
+    def _normalize_field(key: str, val: Any) -> str:
+        """Normalise one scalar field value for key comparison."""
+        if key == "severity":
+            return normalize_severity(val)
+        return str(val).strip().lower()
+
+    @staticmethod
     def _compute_confusion(
-        sub_tuples: set[tuple[str, str]],
-        gold_tuples: set[tuple[str, str]],
+        sub_tuples: set[tuple[Any, ...]],
+        gold_tuples: set[tuple[Any, ...]],
         match_mode: str,
     ) -> tuple[int, int, int]:
-        """Compute TP, FP, FN for issue matching."""
+        """Compute TP, FP, FN for finding matching."""
         tp = len(sub_tuples & gold_tuples)
         fp = len(sub_tuples - gold_tuples)
 

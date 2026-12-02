@@ -181,6 +181,14 @@ class TestParseJsonPath:
     def test_empty_array(self) -> None:
         assert parse_json_path({"items": []}, "items[].name") == []
 
+    def test_wildcard_is_rejected(self) -> None:
+        """``arr[].*`` must not silently yield [] (that made T2.2 slots vacuous)."""
+        data = {"findings": [{"check": "a", "status": "pass"}]}
+        with pytest.raises(ValueError, match="Wildcard slot paths"):
+            parse_json_path(data, "findings[].*")
+        with pytest.raises(ValueError, match="Wildcard slot paths"):
+            parse_json_path(data, "*")
+
 
 class TestComputeF1:
     def test_perfect(self) -> None:
@@ -461,11 +469,27 @@ class TestLogReviewScorer:
         assert 0.0 < result.primary_metric < 1.0
 
     def test_discrepancies_format(self, tmp_path: Path) -> None:
-        """T2.2 tasks use 'discrepancies' array instead of 'issues'."""
+        """T2.2 'discrepancies' items carry no 'category' (real gold shape).
+
+        Mirrors gold/T2.2.val_quality_review.001: the item key is all of its
+        scalar fields, not (severity, category).
+        """
         gold_data = {
             "discrepancies": [
-                {"severity": "medium", "category": "consistency"},
-                {"severity": "low", "category": "documentation"},
+                {
+                    "check_id": "Q-003",
+                    "expected": "306 subjects",
+                    "actual": "254 subjects",
+                    "severity": "medium",
+                    "description": "Subject count mismatch",
+                },
+                {
+                    "check_id": "Q-007",
+                    "expected": "No duplicate USUBJID",
+                    "actual": "No duplicates found",
+                    "severity": "low",
+                    "description": "Duplicate check passed",
+                },
             ]
         }
         gold_json = json.dumps(gold_data)
@@ -487,6 +511,18 @@ class TestLogReviewScorer:
         result = scorer.score(task, gold_json, str(gold_dir))
 
         assert result.primary_metric == 1.0
+        assert result.secondary_metrics["fn"] == 0.0
+
+        # Dropping one finding must cost recall; dropping the finding but
+        # keeping an unrelated one must not be free either.
+        partial = {"discrepancies": gold_data["discrepancies"][:1]}
+        result = scorer.score(task, json.dumps(partial), str(gold_dir))
+        assert 0.0 < result.primary_metric < 1.0
+        assert result.secondary_metrics["fn"] == 1.0
+
+        empty = scorer.score(task, json.dumps({"discrepancies": []}), str(gold_dir))
+        assert empty.primary_metric == 0.0
+        assert empty.secondary_metrics["fn"] == 2.0
 
 
 class TestSeverityNormalization:
@@ -516,7 +552,14 @@ class TestSeverityNormalization:
         assert set(SEVERITY_ALIASES.values()) == set(SEVERITY_VOCABULARY)
 
 
-def _t2_score(tmp_path: Path, gold_data: dict, sub_data: dict, **params: Any) -> Score:
+def _t2_score(
+    tmp_path: Path,
+    gold_data: dict,
+    sub_data: dict,
+    *,
+    task_id: str = "T2.1.test.001",
+    **params: Any,
+) -> Score:
     gold_dir = tmp_path / "gold"
     gold_dir.mkdir(exist_ok=True)
     (gold_dir / "expected_output.json").write_text(
@@ -529,7 +572,7 @@ def _t2_score(tmp_path: Path, gold_data: dict, sub_data: dict, **params: Any) ->
     oracle_params.update(params)
     task = _make_task(
         category="T2",
-        task_id="T2.1.test.001",
+        task_id=task_id,
         scorer_name="log_review",
         oracle_params=oracle_params,
     )
@@ -608,7 +651,9 @@ class TestLogReviewSeverityVocabulary:
         result = _t2_score(tmp_path, self.GOLD, sub, match_mode="exact")
 
         assert result.secondary_metrics["tp"] == 1.0
-        assert result.secondary_metrics["fp"] == 1.0
+        # "MEDIUM"/"compliance" is unknown to the gold; the item with no
+        # severity is still a reported finding and is keyed on its fields.
+        assert result.secondary_metrics["fp"] == 2.0
         assert result.secondary_metrics["fn"] == 2.0
 
     def test_unknown_severity_matches_itself(self, tmp_path: Path) -> None:
@@ -618,17 +663,20 @@ class TestLogReviewSeverityVocabulary:
 
         assert result.primary_metric == 1.0
 
-    def test_gold_self_score_unchanged_across_all_t2_golds(
+    def test_gold_self_score_unchanged_across_all_t2_1_golds(
         self, tmp_path: Path
     ) -> None:
-        """Normalisation must not change how any real T2 gold scores against itself.
+        """Normalisation must not change how a T2.1 gold scores against itself.
 
-        Compared against a reference built from the raw, un-normalised tuples.
+        Compared against a reference built from the raw, un-normalised
+        (severity, category) tuples, which is the T2.1 key.
         """
         project_root = Path(__file__).resolve().parent.parent
         for task_file in sorted((project_root / "tasks" / "T2_review").glob("*.json")):
             with open(task_file) as f:
                 task = TaskSpec.model_validate(json.load(f))
+            if not task.task_id.startswith("T2.1."):
+                continue
             gold_dir = project_root / "gold" / task.task_id
             gold_text = (gold_dir / "expected_output.json").read_text(encoding="utf-8")
 
@@ -662,6 +710,222 @@ class TestLogReviewSeverityVocabulary:
             result = LogReviewScorer().score(task, gold_text, str(gold_dir))
 
             assert result.primary_metric == 1.0, task.task_id
+
+
+# ======================================================================
+# LogReviewScorer against the real T2 corpus (T2.1 + T2.2 shapes)
+# ======================================================================
+
+
+def _load_t2_tasks() -> list[tuple[TaskSpec, Path, str]]:
+    """Every real T2 task with its gold directory and gold text."""
+    project_root = Path(__file__).resolve().parent.parent
+    out: list[tuple[TaskSpec, Path, str]] = []
+    for task_file in sorted((project_root / "tasks" / "T2_review").glob("*.json")):
+        with open(task_file) as f:
+            task = TaskSpec.model_validate(json.load(f))
+        gold_dir = project_root / "gold" / task.task_id
+        gold_text = (gold_dir / "expected_output.json").read_text(encoding="utf-8")
+        out.append((task, gold_dir, gold_text))
+    return out
+
+
+def _slot_keys(score: Score, slots: list[str]) -> list[str]:
+    """Secondary-metric keys that come from *slots* (wildcards expanded)."""
+    prefixes = [s[:-1] if s.endswith(".*") else s for s in slots]
+    return [
+        k for k in score.secondary_metrics if any(k.startswith(p) for p in prefixes)
+    ]
+
+
+class TestLogReviewRealT2Corpus:
+    """Guards against a whole sub-category silently becoming unscoreable.
+
+    Before this fix every T2.2 gold scored 0.0 against itself (the scorer
+    only knew (severity, category) items) while its ``arr[].*`` slot metric
+    was vacuously 1.0, and the suite stayed green.
+    """
+
+    EXPECTED_T2_1 = 25
+    EXPECTED_T2_2 = 25
+
+    def test_corpus_sizes(self) -> None:
+        ids = [task.task_id for task, _, _ in _load_t2_tasks()]
+        assert sum(i.startswith("T2.1.") for i in ids) == self.EXPECTED_T2_1
+        assert sum(i.startswith("T2.2.") for i in ids) == self.EXPECTED_T2_2
+
+    def test_all_t2_golds_self_score_perfectly(self) -> None:
+        """All 50 T2 golds (T2.1 and T2.2) must score 1.0 against themselves."""
+        for task, gold_dir, gold_text in _load_t2_tasks():
+            result = LogReviewScorer().score(task, gold_text, str(gold_dir))
+
+            assert result.primary_metric == 1.0, task.task_id
+            assert result.pass_flag is True, task.task_id
+            assert result.secondary_metrics["fn"] == 0.0, task.task_id
+
+    def test_every_t2_gold_is_non_vacuous(self) -> None:
+        """An empty review must score 0.0 *because* it misses gold findings."""
+        for task, gold_dir, _gold_text in _load_t2_tasks():
+            empty = LogReviewScorer().score(task, json.dumps({}), str(gold_dir))
+            assert empty.primary_metric == 0.0, task.task_id
+            assert empty.secondary_metrics["fn"] > 0.0, task.task_id
+
+            garbage = LogReviewScorer().score(task, "not json", str(gold_dir))
+            assert garbage.primary_metric == 0.0, task.task_id
+            assert garbage.pass_flag is False, task.task_id
+
+    def test_self_scored_slot_metrics_are_not_vacuous(self) -> None:
+        """A slot that reads 1.0 on gold must read 0.0 on an empty review."""
+        for task, gold_dir, gold_text in _load_t2_tasks():
+            slots: list[str] = task.expected_outputs.oracle.params["slots"]
+            self_scored = LogReviewScorer().score(task, gold_text, str(gold_dir))
+            empty = LogReviewScorer().score(task, json.dumps({}), str(gold_dir))
+
+            slot_keys = _slot_keys(self_scored, slots)
+            assert slot_keys, task.task_id
+            for key in slot_keys:
+                assert self_scored.secondary_metrics[key] == 1.0, (task.task_id, key)
+                assert empty.secondary_metrics[key] == 0.0, (task.task_id, key)
+
+    def test_wildcard_slots_expand_to_real_gold_fields(self) -> None:
+        """``arr[].*`` becomes one metric per scalar field of the gold items."""
+        for task, _, gold_text in _load_t2_tasks():
+            slots: list[str] = task.expected_outputs.oracle.params["slots"]
+            wildcards = [s for s in slots if s.endswith("[]*")]
+            if not wildcards:
+                continue
+            gold_data = json.loads(gold_text)
+            for slot in wildcards:
+                array = slot[: -len("[]*")]
+                expected = sorted(
+                    {
+                        key
+                        for item in gold_data[array]
+                        if isinstance(item, dict)
+                        for key, value in item.items()
+                        if isinstance(value, str | int | float | bool)
+                    }
+                )
+                assert expected, task.task_id
+                assert LogReviewScorer._expand_wildcard_slots([slot], gold_data) == [
+                    f"{array}[].{key}" for key in expected
+                ], task.task_id
+
+    def test_wildcard_slot_not_present_in_gold_expands_to_nothing(self) -> None:
+        expanded = LogReviewScorer._expand_wildcard_slots(
+            ["findings[].*", "issues[].severity"], {"findings": "oops"}
+        )
+        assert expanded == ["issues[].severity"]
+
+    def test_info_in_gold_matches_low_at_slot_level(self, tmp_path: Path) -> None:
+        """Six T2.2 gold items use severity 'info'; a compliant agent writes 'low'."""
+        gold = {
+            "gaps": [
+                {"section": "SAP", "missing_element": "None", "severity": "info"},
+                {
+                    "section": "TLF",
+                    "missing_element": "Inventory",
+                    "severity": "medium",
+                },
+            ]
+        }
+        sub = {
+            "gaps": [
+                {"section": "SAP", "missing_element": "None", "severity": "low"},
+                {
+                    "section": "TLF",
+                    "missing_element": "Inventory",
+                    "severity": "Medium",
+                },
+            ]
+        }
+        result = _t2_score(
+            tmp_path,
+            gold,
+            sub,
+            task_id="T2.2.test.001",
+            slots=["gaps[].section", "gaps[].severity"],
+            match_mode="exact",
+        )
+
+        assert result.primary_metric == 1.0
+        assert result.secondary_metrics["gaps[].severity"] == 1.0
+
+        wrong = _t2_score(
+            tmp_path,
+            gold,
+            {"gaps": [{"section": "SAP", "severity": "high"}]},
+            task_id="T2.2.test.001",
+            slots=["gaps[].severity"],
+            match_mode="exact",
+        )
+        assert wrong.secondary_metrics["gaps[].severity"] == 0.0
+
+    def test_t2_1_semantics_unchanged(self, tmp_path: Path) -> None:
+        """T2.1 is still keyed on (severity, category); description is a slot only."""
+        gold = {
+            "issues": [
+                {"severity": "high", "category": "data_integrity", "description": "A"},
+                {"severity": "low", "category": "programming", "description": "B"},
+            ]
+        }
+        sub = {
+            "issues": [
+                {"severity": "error", "category": "Data_Integrity", "description": "Z"},
+                {"severity": "info", "category": "programming", "description": "Y"},
+            ]
+        }
+        result = _t2_score(
+            tmp_path,
+            gold,
+            sub,
+            slots=["issues[].severity", "issues[].category", "issues[].description"],
+            match_mode="superset",
+        )
+
+        assert result.primary_metric == 1.0
+        assert result.secondary_metrics["tp"] == 2.0
+        assert result.secondary_metrics["issues[].description"] == 0.0
+
+    def test_arrays_come_from_slots_with_default_fallback(self) -> None:
+        assert LogReviewScorer._issue_arrays(None) == [
+            "issues",
+            "discrepancies",
+            "findings",
+        ]
+        assert LogReviewScorer._issue_arrays([]) == [
+            "issues",
+            "discrepancies",
+            "findings",
+        ]
+        assert LogReviewScorer._issue_arrays(["issues[].severity"]) == ["issues"]
+        assert LogReviewScorer._issue_arrays(
+            ["gaps[].severity", "gaps[].missing_element", "issues[].category"]
+        ) == ["gaps", "issues"]
+
+    def test_row_keyed_items_ignored_on_confusion_matrix_path(self) -> None:
+        """Without slots (confusion_matrix path) only (severity, category) items count."""
+        data = {
+            "findings": [{"check": "a", "status": "pass"}],
+            "issues": [{"severity": "high", "category": "x"}],
+        }
+        assert LogReviewScorer._extract_issue_tuples(data) == {("high", "x")}
+        assert LogReviewScorer._extract_issue_tuples(data, ["findings[].*"]) == {
+            (("check", "a"), ("status", "pass"))
+        }
+
+    def test_row_key_normalises_case_whitespace_and_booleans(self) -> None:
+        data = {"alignment_checks": [{"element": "Population", "consistent": True}]}
+        tuples = LogReviewScorer._extract_issue_tuples(data, ["alignment_checks[].*"])
+        assert tuples == {(("consistent", "true"), ("element", "population"))}
+
+        other = {
+            "alignment_checks": [{"consistent": "TRUE", "element": " population "}]
+        }
+        assert (
+            LogReviewScorer._extract_issue_tuples(other, ["alignment_checks[].*"])
+            == tuples
+        )
 
 
 # ======================================================================
