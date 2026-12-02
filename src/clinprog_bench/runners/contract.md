@@ -67,10 +67,27 @@ workspace/
 | Category | Expected output keys | Format |
 |----------|---------------------|--------|
 | T1 Code Generation | `main.sas` / `main.R` / `main.py` | Source code |
-| T2 Code Review | `review.json` | JSON: list of `{line, severity, category, message}` |
+| T2 Code Review | `review.json` | JSON object with one findings array (see below) |
 | T3 Spec Interpretation | `extraction.json` | JSON: variable lists / derivation predicates |
 | T4 Documentation | `document.sas` / `document.md` | Filled template |
 | T5 Debugging | `patch.diff` | Unified diff |
+
+#### 3.1.1 T2 `review.json` shape
+
+The object holds a single array whose **key and item fields are the ones
+the task prompt asks for**; the scorer reads them from the task's
+`expected_outputs.oracle.params.slots`.
+
+- **T2.1 program review** — `issues[]`, each item
+  `{severity, category, description[, location]}`. `severity` is one of
+  `high|medium|low` (other labels such as `error|warning|info` are mapped
+  onto it); `category` is `compliance|data_integrity|programming|documentation`.
+  Findings are matched on `(severity, category)`.
+- **T2.2 validation review** — a per-task key (`findings`, `alignment_checks`,
+  `coding_issues`, `discrepancies`, `gaps`) with per-task fields, e.g.
+  `findings[]` of `{check, status, detail}`. These items have no `category`;
+  they are matched on all of their scalar fields, with `severity` normalised
+  the same way (as of PR #3; before that the scorer could not score them).
 
 ### 3.2 Metadata
 

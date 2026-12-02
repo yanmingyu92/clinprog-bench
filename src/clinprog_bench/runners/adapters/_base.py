@@ -23,10 +23,25 @@ OUTPUT_KEY_BY_KIND: dict[str, str] = {
     "sas_program": "main.sas",
     "r_program": "main.R",
     "python_program": "main.py",
-    "json": "review.json",
     "patch": "patch.diff",
     "text": "document.md",
 }
+
+# T2 and T3 both have output kind "json" but different submission keys
+# (contract.md section 3.1); the key is chosen by category.
+OUTPUT_KEY_BY_CATEGORY: dict[str, str] = {
+    "T2": "review.json",
+    "T3": "extraction.json",
+}
+
+
+def output_key(task: TaskSpec) -> str:
+    """Submission key for *task*: by category for JSON, by kind otherwise."""
+    by_category = OUTPUT_KEY_BY_CATEGORY.get(task.category)
+    if by_category:
+        return by_category
+    return OUTPUT_KEY_BY_KIND[task.expected_outputs.kind]
+
 
 CATEGORY_INSTRUCTIONS: dict[str, str] = {
     "T1": "Return ONLY the source code. No prose, no markdown fence.",
@@ -130,7 +145,7 @@ class LLMAdapterBase(BaseAdapter):
     fixture_budget_kb: int = 8
 
     def run(self, task: TaskSpec, workspace: Path) -> Submission:
-        out_key = OUTPUT_KEY_BY_KIND[task.expected_outputs.kind]
+        out_key = output_key(task)
         user = build_user_message(task, workspace, self.fixture_budget_kb * 1024)
         t0 = time.monotonic()
         text, meta = self._chat(SYSTEM_PROMPT, user)

@@ -28,6 +28,21 @@ project adheres to [Semantic Versioning](https://semver.org/).
     matches itself rather than crashing; values already in `high|medium|low`
     are unchanged.
 
+- **T3 output written under the wrong key by the baseline adapter.** T2 and
+  T3 share the output kind `json`, and `runners/adapters/_base.py` chose the
+  submission key from the kind, so every T3 LLM run was stored under
+  `review.json` instead of the `extraction.json` named in the runner
+  contract and by `SpecExtractScorer`. Scoring only worked because
+  `extract_content` falls back to the first output value. The key is now
+  chosen by category (T2 → `review.json`, T3 → `extraction.json`); stored
+  leaderboard submissions are unchanged and still score as before.
+- **Runner contract and docs now describe the real T2 output.**
+  `contract.md` §3.1 documented `{line, severity, category, message}`,
+  which matches no gold file; it now describes `issues[]` with
+  `severity|category|description` for T2.1 and the per-task array key for
+  T2.2, and names `extraction.json` for T3. `DATA_CARD.md` listed the T2
+  oracle as `set_match / confusion_matrix`; all 50 T2 tasks are `slot_fill`.
+
 ### Changed
 
 - **Earlier leaderboard T2/T3 numbers may be understated.** Published T2/T3
