@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.3.tlf_screen_gen.046",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "main.sas": "# Load necessary libraries\nlibrary(rtables)\nlibrary(dplyr)\nlibrary(officer)\nlibrary(flextable)\n\n# Read ADSL dataset\nadsl <- read.csv(\"path/to/ADSL.csv\")\n\n# Filter to All Screened population\nall_screened <- adsl %>%\n  filter(SCRFL == \"Y\")\n\n# Define the screening summary table\nscreening_summary <- rtable({\n  add_title(\"14-1.01 Screening Summary\")\n  add_footnote(\"Screening Summary for All Screened Population\")\n  \n  # Screening Counts\n  add_heading(\"Screening Counts\")\n  add_row_counts(label = \"Total Screened\", data = all_screened)\n  add_row_counts(label = \"Screen Failures\", data = all_screened %>% filter(SCRFL == \"Y\" & SCRFURL != \"\"))\n  add_row_counts(label = \"Enrolled\", data = all_screened %>% filter(RFENDTC != \"\"))\n  \n  # Screen Failure Reasons\n  add_heading(\"Screen Failure Reasons\")\n  add_nesting(\n    all_screened %>% filter(SCRFL == \"Y\" & SCRFURL != \"\"),\n    SCRFURL ~ n()\n  )\n  \n  # Enrollment Summary\n  add_heading(\"Enrollment Summary\")\n  add_nesting(\n    all_screened %>% filter(RFENDTC != \"\"),\n    TRT01P ~ n()\n  )\n})\n\n# Generate the table\nscreening_table <- build_table(screening_summary)\n\n# Convert to flextable for RTF output\nscreening_flextable <- flextable(screening_table)\n\n# Save as RTF document\nprint(screening_flextable, file = \"14-1.01_Screening_Summary.rtf\")"
+  },
+  "metadata": {
+    "wall_time_seconds": "14.08",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "220",
+    "completion_tokens": "364"
+  },
+  "score": {
+    "task_id": "T1.3.tlf_screen_gen.046",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.25,
+    "secondary": {
+      "population_filter": 0.0,
+      "screen_analysis_logic": 1.0,
+      "table_structure": 0.0,
+      "output_format": 0.0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "T2.1.dm_v2_review.010",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "review.json": "```json\n{\n  \"issues\": [\n    {\n      \"line\": 54,\n      \"severity\": \"medium\",\n      \"category\": \"compliance\",\n      \"message\": \"The ETHNIC variable should be mapped to the CDISC standard values: 'HISPANIC OR LATINO' and 'NOT HISPANIC OR LATINO'. The current code directly assigns IT.ETHNIC without any mapping.\"\n    },\n    {\n      \"line\": 55,\n      \"severity\": \"medium\",\n      \"category\": \"compliance\",\n      \"message\": \"The RACE variable should be mapped to the CDISC standard values. The current code directly assigns IT.RACE without any mapping.\"\n    },\n    {\n      \"line\": 56,\n      \"severity\": \"medium\",\n      \"category\": \"compliance\",\n      \"message\": \"The COUNTRY variable should be mapped to the ISO"
+  },
+  "metadata": {
+    "wall_time_seconds": "9.09",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T2.1.dm_v2_review.010",
+    "category": "T2",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {}
+  }
+}

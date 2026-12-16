@@ -1,0 +1,27 @@
+{
+  "task_id": "T4.2.adam_adsl_spec_doc.005",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "document.md": "### ADSL Analysis Variable Derivation Chain\n\n#### Treatment Variable Derivation Chain\n- **DM.ARMCD \u2192 TRT01P/TRT01PN**\n  - **DM.ARMCD**: This variable in the DM (Demographics) domain represents the assigned arm code for each subject.\n  - **TRT01P**: This variable in the ADSL (Analysis Dataset for Subject Level) domain represents the primary treatment group code for each subject. It is derived directly from DM.ARMCD.\n  - **TRT01PN**: This variable in the ADSL domain represents the primary treatment group name for each subject. It is derived from the corresponding treatment group name associated with DM.ARMCD.\n\n#### Population Flag Criteria\n- **Population Flags**: These flags are used to define the specific populations included in the analysis.\n  - **SAF**: Safety Population - All subjects who have received at least one dose of the investigational product and have at least one post-baseline safety assessment.\n  - **ITT**: Intention-to-Treat Population - All subjects who have been randomized and have received at least one dose of the investigational product.\n  - **PP**: Per-Protocol Population - Subjects who meet the ITT criteria and have no major protocol deviations.\n  - **FAS**: Full Analysis Set - All subjects who have been randomized and have at least one post-baseline efficacy assessment.\n\n#### Baseline Measure Sources\n- **Baseline Measures**: These are the measurements taken at the baseline visit (Visit 0) and are used as reference points for comparison throughout the study.\n  - **Age**: Derived from DM.AGE.\n  - **Sex**: Derived from DM.SEX.\n  - **Race**: Derived from DM.RACE.\n  - **BMI**: Derived from VS.BMI (Body Mass Index) at baseline.\n  - **Blood Pressure**: Derived from VS.DIASTOLIC and VS.SYSTOLIC at baseline.\n  - **Lab Values**: Derived from LB (Laboratory) domain variables at baseline, such as LB.CHOL (Cholesterol) and LB.GLUC (Glucose).\n\n#### Disposition Flag Logic\n- **Disposition Flags**: These flags indicate the final status of each subject in the study.\n  - **DS.AEYN**: Indicates whether the subject experienced any adverse events (AEYN = 'Y' for yes, 'N' for no).\n  - **DS.DSDECOD**: Describes the reason for discontinuation, derived from DS domain variables.\n  - **DS.DSSTDAT**: Date of study discontinuation, derived from DS domain variables.\n  - **DS.DSREAS**: Reason for study discontinuation, derived from DS domain variables.\n  - **DS.DSSTAT**: Status at study end, derived from DS domain variables.\n\n### Summary\n- **TRT01P/TRT01PN**: Directly derived from DM.ARMCD.\n- **Population Flags**: Defined based on specific inclusion and exclusion criteria.\n- **Baseline Measures**: Derived from various domains (DM, VS, LB) at baseline visit.\n- **Disposition Flags**: Derived from DS domain variables indicating subject status and reasons for discontinuation."
+  },
+  "metadata": {
+    "wall_time_seconds": "21.83",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "162",
+    "completion_tokens": "651"
+  },
+  "score": {
+    "task_id": "T4.2.adam_adsl_spec_doc.005",
+    "category": "T4",
+    "pass": true,
+    "primary": 0.6,
+    "secondary": {
+      "title": 1.0,
+      "specification_summary": 1.0,
+      "data_standards": 0.0,
+      "variable_inventory": 0.0,
+      "compliance_status": 1.0,
+      "style_lint": 0.975
+    }
+  }
+}

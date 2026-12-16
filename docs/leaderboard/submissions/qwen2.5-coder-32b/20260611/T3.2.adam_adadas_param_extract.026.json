@@ -1,0 +1,20 @@
+{
+  "task_id": "T3.2.adam_adadas_param_extract.026",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "review.json": "```json\n{\n  \"variables\": [\n    {\n      \"paramcd\": \"ACTOT\",\n      \"param\": \"ADAS-COG (11) Total Score\",\n      \"description\": \"Total score across 11 items\",\n      \"scoring_rules\": \"Sum of scores from ACITM1 to ACITM11\",\n      \"range\": \"0 to"
+  },
+  "metadata": {
+    "wall_time_seconds": "5.86",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T3.2.adam_adadas_param_extract.026",
+    "category": "T3",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {}
+  }
+}

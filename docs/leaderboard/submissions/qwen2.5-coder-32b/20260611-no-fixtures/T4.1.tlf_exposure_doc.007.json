@@ -1,0 +1,28 @@
+{
+  "task_id": "T4.1.tlf_exposure_doc.007",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "document.md": "### Table 14-2.03 Exposure\n\n#### Description:\nThis table summarizes the exposure details for each treatment group, including treatment duration, dose compliance, and treatment intensity. The data are sourced from the ADSL dataset, specifically utilizing the EX variables.\n\n#### Variables:\n- **TRT01P**: Treatment Group (Protocol Specified)\n- **EXDUR**: Treatment Duration (Days)\n- **EXDOSE**: Dose Compliance (%)\n- **EXINT**: Treatment Intensity (mg/Day)\n\n#### Data Source:\n- **ADSL**: Analysis Dataset - Demographics and Baseline Characteristics, with EX variables capturing exposure details.\n\n#### Display Conventions:\n- **TRT01P**: Treatment groups are labeled according to the protocol-specified treatment codes.\n- **EXDUR**: Treatment duration is presented in days, rounded to the nearest whole number.\n- **EXDOSE**: Dose compliance is expressed as a percentage, rounded to one decimal place.\n- **EXINT**: Treatment intensity is presented in mg/Day, rounded to two decimal places.\n\n#### Table Layout:\n\n| TRT01P | EXDUR (Days) | EXDOSE (%) | EXINT (mg/Day) |\n|--------|--------------|------------|----------------|\n| Placebo| [Value]      | [Value]    | [Value]        |\n| Drug A | [Value]      | [Value]    | [Value]        |\n| Drug B | [Value]      | [Value]    | [Value]        |\n\n#### Notes:\n- Values in the table represent summary statistics (e.g., mean, median) for each treatment group.\n- Missing values are indicated by a dash (-) or a specific code as per the data handling guidelines.\n- Statistical methods used for calculating summary statistics are detailed in the statistical analysis plan (SAP)."
+  },
+  "metadata": {
+    "wall_time_seconds": "14.33",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "148",
+    "completion_tokens": "381"
+  },
+  "score": {
+    "task_id": "T4.1.tlf_exposure_doc.007",
+    "category": "T4",
+    "pass": true,
+    "primary": 0.5,
+    "secondary": {
+      "title": 1.0,
+      "population": 0.0,
+      "data_source": 0.0,
+      "treatment_groups": 1.0,
+      "row_specifications": 1.0,
+      "footnotes": 0.0,
+      "style_lint": 0.9714285714285714
+    }
+  }
+}

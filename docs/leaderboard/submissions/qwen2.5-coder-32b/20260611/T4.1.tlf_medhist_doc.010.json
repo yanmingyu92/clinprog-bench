@@ -1,0 +1,28 @@
+{
+  "task_id": "T4.1.tlf_medhist_doc.010",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "document.md": "### Table 14-1.04 Medical History\n\n#### Summary of Medical History Data\n\n| System Organ Class (SOC) | Preferred Term (PT) | Prevalence (%) | Most Common Conditions | Data Source |\n|--------------------------|---------------------|----------------|------------------------|-------------|\n| Cardiac Disorders        | Angina Pectoris     | 15.2           | Angina Pectoris, Atrial Fibrillation | SDTM MH with MedDRA Coding |\n|                          | Atrial Fibrillation | 12.8           |                        |             |\n| Gastrointestinal Disorders | Gastroenteritis     | 10.5           | Gastroenteritis, Nausea |            |\n|                          | Nausea              | 8."
+  },
+  "metadata": {
+    "wall_time_seconds": "7.81",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T4.1.tlf_medhist_doc.010",
+    "category": "T4",
+    "pass": true,
+    "primary": 0.5,
+    "secondary": {
+      "title": 1.0,
+      "population": 0.0,
+      "data_source": 0.0,
+      "treatment_groups": 1.0,
+      "row_specifications": 1.0,
+      "footnotes": 0.0,
+      "style_lint": 0.9230769230769231
+    }
+  }
+}

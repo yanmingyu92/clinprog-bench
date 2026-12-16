@@ -1,0 +1,20 @@
+{
+  "task_id": "T3.3.study_design.036",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "review.json": "```json\n{\n  \"variables\": [\n    {\"name\": \"design_type\", \"value\": \"randomized, double-blind, placebo-controlled, parallel-group\"},\n    {\"name\": \"randomization_ratio\", \"value\": \"1:1:1\"},\n    {\"name\": \"blinding_method\", \"value\": \"double-blind\"},\n    {\"name\": \"number_of_arms\", \"value\": \"3\"},\n    {\"name\": \"treatment_duration\", \"value:"
+  },
+  "metadata": {
+    "wall_time_seconds": "6.05",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T3.3.study_design.036",
+    "category": "T3",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.1.sdtm_suppdm_gen.016",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "main.sas": "```sas\n/* SAS Program to Create SDTM SUPPDM Domain Dataset */\n\n/* Step 1: Read raw supplemental DM data */\nproc import datafile=\"path_to_raw_suppdm_data.csv\"\n    out=raw_suppdm\n    dbms=csv\n    replace;\n    getnames=yes;\nrun;\n\n/* Step 2: Derive USUBJID and SUPPDMSEQ (sequential numbering per subject) */\ndata suppdm;\n    set raw_suppdm;\n    by usubjid;\n    retain suppdmseq;\n    if first.usubjid then suppdmseq=0;\n    suppdmseq+1;\nrun;\n\n/* Step 3: Map key variables: RDOMAIN, USUBJID, IDVAR, IDVARVAL, QNAM, QVAL, QLABEL */\ndata suppdm;\n    set suppdm;\n    rdomain = 'DM';\n    idvar = 'SUBJID';\n    idvarval = usubjid;\n    qnam = variable_name; /* Assuming variable_name is the column containing the qualifier names */\n    qval = variable_value; /* Assuming variable_value is the column containing the qualifier values */\n    qlabel = variable_label; /* Assuming variable_label is the column containing the qualifier labels */\nrun;\n\n/* Step 4: Handle supplemental qualifier structure for DM-specific variables */\n/* This step assumes that the raw data already contains the necessary qualifiers for DM-specific variables */\n/* If additional processing is required, it should be done here */\n\n/* Step 5: Apply variable attributes per SDTM specification */\ndata suppdm;\n    set suppdm;\n    length rdomain $2 idvar $"
+  },
+  "metadata": {
+    "wall_time_seconds": "13.20",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T1.1.sdtm_suppdm_gen.016",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.25,
+    "secondary": {
+      "required_variables[]": 0.0,
+      "suppdm_variable_mapping": 0.0,
+      "suppdm_derivation_logic": 1.0,
+      "output_format": 0.0
+    }
+  }
+}
