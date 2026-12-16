@@ -1,0 +1,27 @@
+{
+  "task_id": "T2.2.val_race_ethnic.038",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "review.json": "{\n  \"issues\": [\n    {\n      \"line\": 0,\n      \"severity\": \"info\",\n      \"category\": \"T2.2\",\n      \"message\": \"Review of RACE and ETHNIC variable coding consistency in DM domain initiated.\"\n    }\n  ]\n}"
+  },
+  "metadata": {
+    "wall_time_seconds": "5.38",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "2381",
+    "completion_tokens": "62"
+  },
+  "score": {
+    "task_id": "T2.2.val_race_ethnic.038",
+    "category": "T2",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 0.0,
+      "findings[].*": 1.0
+    }
+  }
+}

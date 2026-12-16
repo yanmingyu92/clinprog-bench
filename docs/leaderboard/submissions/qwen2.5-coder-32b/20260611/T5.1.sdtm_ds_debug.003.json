@@ -1,0 +1,23 @@
+{
+  "task_id": "T5.1.sdtm_ds_debug.003",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "patch.diff": "--- a/sdtm_ds_program.sas\n+++ b/sdtm_ds_program.sas\n@@"
+  },
+  "metadata": {
+    "wall_time_seconds": "4.59",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T5.1.sdtm_ds_debug.003",
+    "category": "T5",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {
+      "matched_fixes": 0.0,
+      "loc_penalty": 1.0
+    }
+  }
+}

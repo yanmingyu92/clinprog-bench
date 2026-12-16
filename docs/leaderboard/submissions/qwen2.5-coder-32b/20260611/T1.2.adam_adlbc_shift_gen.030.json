@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.2.adam_adlbc_shift_gen.030",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "main.sas": "```r\nlibrary(admiral)\nlibrary(xpt)\n\n# Read relevant SDTM source datasets\nlb <- read_xpt(\"path/to/lb.xpt\")\nadsl <- read_xpt(\"path/to/adsl.xpt\")\n\n# Merge LB with ADSL\nadlbc <- lb %>%\n  select(STUDYID, USUBJID, LBTESTCD, LBTEST, LBORRES, LBORRESU, LBSTRESN, LBSTRESU, LBDAT, LBVISIT, LBVISITN) %>%\n  left_join(adsl, by = c(\"STUDYID\", \"USUBJID\")) %>%\n  select(STUDYID, USUBJID, LBTESTCD, LBTEST, LBORRES, LBORRESU, LBSTRESN, LBSTRESU, LBDAT, LBVISIT, LBVISITN, TRT01P, TRT01A, ITTFL, EFFFL, SAFFL)\n\n# Derive key variables\nadlbc <- adlbc %>%\n  mutate(\n    PARAMCD = LBTESTCD,\n    PARAM = LBTEST,\n    AVAL = LBSTRESN,\n    AVALC = LBORRES,\n    AVISIT = LBVISIT,\n    AVISITN = LBVISITN,\n    ADT = LBDAT,\n    ADY = as.numeric(LBDAT - TRTSDT),\n    BASE = ifelse(AVISITN == 0, LBSTRESN, NA_real_),\n    BASE = na.locf(BASE, fromLast = TRUE),\n    CHG = AVAL - BASE,\n    PCHG = ifelse(is.na(BASE) | BASE == , NA_real_,"
+  },
+  "metadata": {
+    "wall_time_seconds": "14.12",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T1.2.adam_adlbc_shift_gen.030",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.25,
+    "secondary": {
+      "required_variables[]": 0.0,
+      "adlbc_shift_derivation_logic": 1.0,
+      "adlbc_shift_key_mappings": 0.0,
+      "output_format": 0.0
+    }
+  }
+}

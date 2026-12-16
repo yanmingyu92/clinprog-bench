@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.3.tlf_primary_gen.035",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "main.sas": "```r\n# Load necessary libraries\nlibrary(rtables)\nlibrary(dplyr)\nlibrary(emmeans)\nlibrary(nlme)\nlibrary(officer)\nlibrary(flextable)\n\n# Read ADADAS dataset\nadadas_data <- read.csv(\"path/to/adadas_dataset.csv\")\n\n# Filter to Efficacy population\nefficacy_population <- adadas_data %>%\n  filter(POPFL == Y)\n\n# LOCF imputation\nefficacy_population <- efficacy_population %>%\n  group_by(SUBJID, ARM) %>%\n  arrange(VISNUM) %>%\n  mutate(ADADAS_LOCF = zoo::na.locf(ADADAS, fromLast = TRUE)) %>%\n  ungroup()\n\n# ANCOVA model with treatment, site group, and baseline covariate\nancova_model <- lme(ADADAS_LOCF ~ ARM + SITE + BASE_ADADAS, \n                    random = ~"
+  },
+  "metadata": {
+    "wall_time_seconds": "9.11",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T1.3.tlf_primary_gen.035",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.25,
+    "secondary": {
+      "population_filter": 0.0,
+      "primary_analysis_logic": 1.0,
+      "table_structure": 0.0,
+      "output_format": 0.0
+    }
+  }
+}

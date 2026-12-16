@@ -1,0 +1,29 @@
+{
+  "task_id": "T3.2.adam_adsl_disp_extract.023",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "review.json": "{\n  \"variables\": [\n    {\n      \"name\": \"DISCONFL\",\n      \"label\": \"Reason for Discontinuation - Flattened\",\n      \"definition\": \"A flattened version of the reason for discontinuation, derived from the DS domain. It provides a single value representing the reason why a subject discontinued the study.\",\n      \"derivation\": \"Derived from DSREAS, which contains the reason for discontinuation. DISCONFL consolidates multiple entries into a single, standardized value.\"\n    },\n    {\n      \"name\": \"DSRAEFL\",\n      \"label\": \"Reason for Discontinuation - Serious Adverse Event - Flattened\",\n      \"definition\": \"A flattened version of the reason for discontinuation due to a serious adverse event, derived from the DS domain. It indicates if the discontinuation was related to a serious adverse event.\",\n      \"derivation\": \"Derived from DSREAS, filtering for reasons related to serious adverse events. DSRAEFL is set to 'Yes' if a serious adverse event was the reason for discontinuation, otherwise 'No'.\"\n    },\n    {\n      \"name\": \"EOSSTT\",\n      \"label\": \"End of Study Status\",\n      \"definition\": \"The status of the subject at the end of the study, derived from the DS domain. It indicates whether the subject completed the study, discontinued, or was lost to follow-up.\",\n      \"derivation\": \"Derived from DSTERM, which contains the terminal status of the subject. EOSSTT categorizes the terminal status into 'Completed', 'Discontinued', 'Lost to Follow-up', etc.\"\n    },\n    {\n      \"name\": \"DCSREAS\",\n      \"label\": \"Reason for Discontinuation - Coded\",\n      \"definition\": \"The coded reason for discontinuation, derived from the DS domain. It provides a standardized code representing the reason why a subject discontinued the study.\",\n      \"derivation\": \"Derived from DSREAS, which contains the reason for discontinuation. DCSREAS maps the textual reason to a standardized code using a predefined coding system.\"\n    }\n  ]\n}"
+  },
+  "metadata": {
+    "wall_time_seconds": "15.73",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "195",
+    "completion_tokens": "443"
+  },
+  "score": {
+    "task_id": "T3.2.adam_adsl_disp_extract.023",
+    "category": "T3",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {
+      "variables[].variable_name": 0.0,
+      "variables[].variable_name_precision": 0.0,
+      "variables[].variable_name_recall": 0.0,
+      "variables[].derivation_notes": 0.0,
+      "variables[].derivation_notes_precision": 0.0,
+      "variables[].derivation_notes_recall": 0.0,
+      "micro_f1": 0.0,
+      "exact_match": 0.0
+    }
+  }
+}

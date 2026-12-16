@@ -1,0 +1,27 @@
+{
+  "task_id": "T4.3.val_quality_metrics_doc.009",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "document.md": "# Quality Metrics and Validation Pass Rates\n\n## Executive Summary\n\n**Date:** 2026-02-12  \n**Protocol:** CDISCPilot01  \n**Overall Status:** NEEDS ATTENTION  \n\n---\n\n## Validation Results\n\n### Summary\n\n| Category | Passed | Failed | Total | Pass Rate |\n|----------|--------|--------|-------|-----------|\n| Subject Traceability |"
+  },
+  "metadata": {
+    "wall_time_seconds": "6.41",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T4.3.val_quality_metrics_doc.009",
+    "category": "T4",
+    "pass": true,
+    "primary": 0.6,
+    "secondary": {
+      "title": 1.0,
+      "validation_scope": 1.0,
+      "methodology": 0.0,
+      "check_categories": 0.0,
+      "findings_summary": 1.0,
+      "style_lint": 0.85
+    }
+  }
+}

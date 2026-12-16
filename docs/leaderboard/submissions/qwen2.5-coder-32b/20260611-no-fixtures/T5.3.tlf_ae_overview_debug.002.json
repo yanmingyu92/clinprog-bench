@@ -1,0 +1,23 @@
+{
+  "task_id": "T5.3.tlf_ae_overview_debug.002",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "patch.diff": "--- a/ae_overview.R\n+++ b/ae_overview.R\n@@"
+  },
+  "metadata": {
+    "wall_time_seconds": "3.81",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T5.3.tlf_ae_overview_debug.002",
+    "category": "T5",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {
+      "matched_fixes": 0.0,
+      "loc_penalty": 1.0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.1.sdtm_relrec_gen.010",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "main.sas": "```sas\n/* SAS Program to Create SDTM RELREC Domain Dataset */\n\n/* Step 1: Read raw related records data */\nproc import datafile=\"path_to_raw_data/related_records_raw.csv\"\n    out=raw_relrec\n    dbms=csv\n    replace;\n    getnames=yes;\nrun;\n\n/* Step 2: Derive USUBJID and RELRECSEQ (sequential numbering per subject) */\ndata relrec;\n    set raw_relrec;\n    by subject_id;\n    retain relrecseq;\n    if first.subject_id then relrecseq=0;\n    relrecseq+1;\n    usubjid = put(subject_id, z2.-z3.-z4.);\n    domain = 'RELREC';\nrun;\n\n/* Step 3: Map key variables: RDOMAIN, USUBJID, IDVAR, IDVARVAL, RELTYPE, RELID */\ndata relrec_mapped;\n    set relrec;\n    rdomain = upcase(strip(domain));\n    idvar = upcase(strip(variable_name));\n    idvarval = strip(variable_value);\n    reltype = upcase(strip(relation_type));\n    relid = put(related_subject_id, z2.-z3.-z4.);\n    keep usubjid relrecseq rdomain idvar idvarval reltype relid;\nrun;\n\n/* Step 4: Handle inter-domain relationship identification, RELID assignment, IDVAR mapping */\n/* Assuming the raw data already contains the necessary mappings for RELID and IDVAR */\n/* Additional logic can be added here if needed */\n\n/* Step 5: Apply variable attributes per SDTM specification */\ndata relrec_final;\n    set relrec_mapped;\n    length usubjid $"
+  },
+  "metadata": {
+    "wall_time_seconds": "13.78",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T1.1.sdtm_relrec_gen.010",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.25,
+    "secondary": {
+      "required_variables[]": 0.0,
+      "relrec_variable_mapping": 0.0,
+      "relrec_derivation_logic": 1.0,
+      "output_format": 0.0
+    }
+  }
+}
