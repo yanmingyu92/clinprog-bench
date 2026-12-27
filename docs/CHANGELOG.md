@@ -8,6 +8,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Aligned the author and maintainer fields in the citation, package metadata,
+  data card and Croissant record with the name Jaime Yan in the README and
+  license. Earlier records used the name Yanming Yu for the same maintainer.
+  Removed an invalid ORCID from the current metadata. The historical review
+  materials, archived release, tasks, scoring code and results are unchanged.
+
 - **Severity vocabulary mismatch between the baseline adapter and the T2 gold
   files** (reported in [#1](https://github.com/yanmingyu92/clinprog-bench/issues/1)).
   The baseline adapter (`runners/adapters/_base.py`) instructed models to

@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "Apache-2.0 AND CC-BY-4.0" }
 requires-python = ">=3.11"
 authors = [
-    { name = "Yanming Yu" },
+    { name = "Jaime Yan" },
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",

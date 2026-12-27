@@ -18,8 +18,7 @@
   ],
   "creator": {
     "@type": "Person",
-    "name": "Yanming Yu",
-    "identifier": "https://orcid.org/0009-0001-6701-1579"
+    "name": "Jaime Yan"
   },
   "keywords": [
     "clinical trials",
@@ -44,7 +43,7 @@
   "rai:personalSensitiveInformation": "None. The CDISC Pilot01 dataset contains only synthetic patient data.",
   "rai:dataSocialImpact": "Enables benchmarking of AI systems for GxP-regulated clinical programming, supporting safer automation in drug development.",
   "rai:dataMaintenancePlan": "Hosted on GitHub with Zenodo DOI for long-term persistence. Versioned releases planned (v0.1.x bug fixes, v0.2.0 task expansion).",
-  "citation": "Yanming Yu. (2026). ClinProg-Bench: A Public Benchmark for Clinical Trial Statistical Programming Automation (0.1.0). Zenodo. https://doi.org/10.5281/zenodo.19806731",
+  "citation": "Jaime Yan. (2026). ClinProg-Bench: A Public Benchmark for Clinical Trial Statistical Programming Automation (0.1.0). Zenodo. https://doi.org/10.5281/zenodo.19806731",
   "distribution": [
     {
       "@type": "cr:FileObject",

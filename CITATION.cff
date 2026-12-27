@@ -4,9 +4,8 @@ message: "If you use this benchmark, please cite it using the metadata from this
 type: dataset
 doi: 10.5281/zenodo.19806731
 authors:
-  - family-names: Yu
-    given-names: Yanming
-    orcid: "https://orcid.org/0009-0001-6701-1579"
+  - family-names: Yan
+    given-names: Jaime
 repository-code: "https://github.com/yanmingyu92/clinprog-bench"
 url: "https://github.com/yanmingyu92/clinprog-bench"
 license: Apache-2.0
