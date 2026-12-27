@@ -32,7 +32,9 @@ class ClaudeAdapter(LLMAdapterBase):
             msg = "CLAUDE_API_KEY not set; pass api_key= or export the env var."
             raise RuntimeError(msg)
         self._key = key
-        self._model = model or os.environ.get("CLAUDE_MODEL", "claude-sonnet-4-5")
+        self._model = (
+            model if model else os.environ.get("CLAUDE_MODEL", "claude-sonnet-4-5")
+        )
         self._endpoint = endpoint
         self._version = anthropic_version
         self._timeout = timeout

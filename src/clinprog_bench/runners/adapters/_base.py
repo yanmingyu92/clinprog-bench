@@ -7,7 +7,7 @@ import re
 import time
 import urllib.error
 import urllib.request
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from clinprog_bench.runners import BaseAdapter, Submission
 
@@ -95,11 +95,11 @@ def build_user_message(task: TaskSpec, workspace: Path, fixture_budget: int) -> 
 
 def http_post_json(
     endpoint: str,
-    payload: dict,
+    payload: dict[str, Any],
     headers: dict[str, str],
     timeout: float,
     max_retries: int,
-) -> dict:
+) -> dict[str, Any]:
     """POST JSON, retry on transient errors, return parsed JSON body."""
     body = json.dumps(payload).encode("utf-8")
     full_headers = {"Content-Type": "application/json", **headers}
@@ -109,7 +109,8 @@ def http_post_json(
                 endpoint, data=body, headers=full_headers, method="POST"
             )
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+                result: dict[str, Any] = json.loads(resp.read().decode("utf-8"))
+                return result
         except urllib.error.HTTPError as exc:
             if exc.code in _RETRY_STATUSES and attempt < max_retries:
                 time.sleep(2.0 * (2**attempt))
