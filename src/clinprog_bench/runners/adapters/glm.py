@@ -27,10 +27,14 @@ class GLMAdapter(LLMAdapterBase):
             msg = "GLM5_API_KEY not set; pass api_key= or export the env var."
             raise RuntimeError(msg)
         self._key = key
-        self._model = model or os.environ.get("GLM_MODEL", "glm-4.5")
-        self._endpoint = endpoint or os.environ.get(
-            "GLM_ENDPOINT",
-            "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+        self._model = model if model else os.environ.get("GLM_MODEL", "glm-4.5")
+        self._endpoint = (
+            endpoint
+            if endpoint
+            else os.environ.get(
+                "GLM_ENDPOINT",
+                "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+            )
         )
         self._timeout = timeout
         self._max_tokens = max_tokens

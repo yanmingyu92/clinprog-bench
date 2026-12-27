@@ -11,7 +11,7 @@
 | Repository | https://github.com/yanmingyu92/clinprog-bench |
 | Code license | Apache-2.0 |
 | Data license | CC-BY-4.0 |
-| Maintainer | Yanming Yu (ORCID [0009-0001-6701-1579](https://orcid.org/0009-0001-6701-1579)) |
+| Maintainer | Jaime Yan |
 | Total tasks | 250 |
 | Categories | 5 (T1 codegen, T2 review, T3 spec, T4 doc, T5 debug) |
 | Languages targeted | SAS, R, Python |
@@ -97,7 +97,7 @@
 
 ## 7. Maintenance
 
-**Maintainer.** Yanming Yu (ORCID [0009-0001-6701-1579](https://orcid.org/0009-0001-6701-1579)). Primary contact via GitHub Issues on the repository.
+**Maintainer.** Jaime Yan. Primary contact via GitHub Issues on the repository.
 
 **Versioning.** Semantic versioning. Breaking schema or oracle changes increment the major version; new tasks or scorers increment the minor version; bug fixes increment the patch version. Each tagged release is mirrored to Zenodo.
 
