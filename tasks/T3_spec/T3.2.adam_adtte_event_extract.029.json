@@ -21,7 +21,7 @@
       "fixtures/05_adam/ADaM_Specifications.md"
     ],
     "spec": "fixtures/05_adam/ADaM_Specifications.md#ADTTE",
-    "prompt": "Extract the ADTTE (Event Classification) analysis dataset metadata. This dataset contains 254 records. Extract ADTTE event and censoring definitions. Focus on CNSR values (0=event, 1=censored), EVNTDESC, and PARAM-specific censoring rules. Return as JSON with 'parameters' array."
+    "prompt": "Extract the ADTTE (Event Classification) analysis dataset metadata. This dataset contains 254 records. Extract a parameters array with paramcd (code), param (label), and cnsr_logic (the parameter-specific rule for event and censored values of CNSR). Return JSON."
   },
   "expected_outputs": {
     "kind": "json",
@@ -31,9 +31,14 @@
       "params": {
         "slots": [
           "parameters[].paramcd",
-          "parameters[].description"
+          "parameters[].param",
+          "parameters[].cnsr_logic"
         ],
-        "match_mode": "exact"
+        "match_mode": "exact",
+        "row_key": "paramcd",
+        "required_slots": [
+          "parameters[].cnsr_logic"
+        ]
       }
     }
   },

@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract visit and assessment schedule. Return: visit list (Screening, Baseline, Week 8, Week 16, Week 24, Follow-up), assessments per visit (vital signs, lab, ADAS-Cog, CIBIC+, NPI), visit windows, and scheduled timepoints. Return as JSON."
+    "prompt": "Extract visit and assessment schedule. Return: visit list (Screening, Baseline, Week 8, Week 16, Week 24, Follow-up), assessments per visit (vital signs, lab, ADAS-Cog, CIBIC+, NPI), visit windows, and scheduled timepoints. Return as JSON. Use these JSON paths ([] denotes an array): visits[], assessments_per_visit.Screening[], assessments_per_visit.Baseline[], assessments_per_visit.Week 8[], assessments_per_visit.Week 16[], assessments_per_visit.Week 24[], assessments_per_visit.Follow-up[], visit_windows.Week 8, visit_windows.Week 16, visit_windows.Week 24."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,20 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "visits[]",
+          "assessments_per_visit.Screening[]",
+          "assessments_per_visit.Baseline[]",
+          "assessments_per_visit.Week 8[]",
+          "assessments_per_visit.Week 16[]",
+          "assessments_per_visit.Week 24[]",
+          "assessments_per_visit.Follow-up[]",
+          "visit_windows.Week 8",
+          "visit_windows.Week 16",
+          "visit_windows.Week 24"
+        ],
+        "match_mode": "superset",
+        "typed_values": true
       }
     }
   },

@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract safety analysis specifications. Return: AE collection method, TEAE definition (onset >= first dose), SAE criteria, AE severity grading, causality assessment, safety populations, and analysis methods. Return as JSON."
+    "prompt": "Extract safety analysis specifications. Return: AE collection method, TEAE definition (onset >= first dose), SAE criteria, AE severity grading, causality assessment, safety populations, and analysis methods. Return as JSON. Use these JSON paths ([] denotes an array): ae_collection, teae_definition, sae_criteria, ae_severity_grading, causality_assessment, safety_populations[], analysis_methods[]."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,17 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "ae_collection",
+          "teae_definition",
+          "sae_criteria",
+          "ae_severity_grading",
+          "causality_assessment",
+          "safety_populations[]",
+          "analysis_methods[]"
+        ],
+        "match_mode": "superset",
+        "typed_values": true
       }
     }
   },

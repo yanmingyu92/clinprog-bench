@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract treatment group information from protocol and SAP. Return: group names (Placebo, Xanomeline Low, Xanomeline High), ARMCD values (Pbo, Xan_Lo, Xan_Hi), TRT01PN numeric codes (0, 54, 81), route (Transdermal), planned enrollment (100 each). Return as JSON."
+    "prompt": "Extract treatment group information from protocol and SAP. Return: group names (Placebo, Xanomeline Low, Xanomeline High), ARMCD values (Pbo, Xan_Lo, Xan_Hi), TRT01PN numeric codes (0, 54, 81), route (Transdermal), planned enrollment (100 each). Return as JSON. Use these JSON paths ([] denotes an array): treatment_groups[].group, treatment_groups[].armcd, treatment_groups[].trt01pn, treatment_groups[].route, treatment_groups[].planned_enrollment."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,16 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "treatment_groups[].group",
+          "treatment_groups[].armcd",
+          "treatment_groups[].trt01pn",
+          "treatment_groups[].route",
+          "treatment_groups[].planned_enrollment"
+        ],
+        "match_mode": "superset",
+        "typed_values": true,
+        "row_key": "armcd"
       }
     }
   },

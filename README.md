@@ -66,6 +66,8 @@ Single-turn baselines on a stratified 25-task subset (5 per category, seed `2026
 
 ¹ GLM-4.5 with grounding incurred 7 upstream timeouts (scored 0); the drop is operational, not capability-bounded. See `paper/sections/baselines.tex` for analysis.
 
+> **Version note.** These historical T3 scores predate the [study metadata and ADTTE scoring corrections](docs/CHANGELOG.md). Compare runs on the same revision.
+
 *Submit your results via pull request to join the leaderboard. Full run details and per-task submissions: [`docs/leaderboard/`](docs/leaderboard/).*
 
 ## 🔬 Design Principles

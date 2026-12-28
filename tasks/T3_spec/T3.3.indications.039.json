@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract indication (Alzheimer's Disease mild to moderate) and key eligibility criteria from protocol. Return: target population, age range, MMSE score range, diagnostic criteria, key exclusion criteria. Return as JSON."
+    "prompt": "Extract indication (Alzheimer's Disease mild to moderate) and key eligibility criteria from protocol. Return: target population, age range, MMSE score range, diagnostic criteria, key exclusion criteria. Return as JSON. Use these JSON paths ([] denotes an array): indication, target_population, age_range, mmse_score_range, diagnostic_criteria, key_exclusion_criteria[]."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,16 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "indication",
+          "target_population",
+          "age_range",
+          "mmse_score_range",
+          "diagnostic_criteria",
+          "key_exclusion_criteria[]"
+        ],
+        "match_mode": "superset",
+        "typed_values": true
       }
     }
   },

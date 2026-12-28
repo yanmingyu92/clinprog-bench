@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract study design metadata. Return: design type (randomized, double-blind, placebo-controlled, parallel-group), randomization ratio (1:1:1), blinding method, number of arms (3), treatment duration (24 weeks), follow-up (2 weeks), number of sites. Return as JSON."
+    "prompt": "Extract study design metadata. Return: design type (randomized, double-blind, placebo-controlled, parallel-group), randomization ratio (1:1:1), blinding method, number of arms (3), treatment duration (24 weeks), follow-up (2 weeks), number of sites. Return as JSON. Use these JSON paths ([] denotes an array): design_type, randomization_ratio, blinding_method, number_of_arms, treatment_duration, follow_up, number_of_sites."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,17 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "design_type",
+          "randomization_ratio",
+          "blinding_method",
+          "number_of_arms",
+          "treatment_duration",
+          "follow_up",
+          "number_of_sites"
+        ],
+        "match_mode": "superset",
+        "typed_values": true
       }
     }
   },

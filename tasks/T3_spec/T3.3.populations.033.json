@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract analysis population definitions from SAP. Return: ITT (all randomized, N=254), Safety (received at least 1 dose, N=254), Efficacy (post-baseline assessment, N=234), Completers Week 24. Include derivation criteria for each. Return as JSON."
+    "prompt": "Extract analysis population definitions from SAP. Return: ITT (all randomized, N=254), Safety (received at least 1 dose, N=254), Efficacy (post-baseline assessment, N=234), Completers Week 24. Include derivation criteria for each. Return as JSON. Use these JSON paths ([] denotes an array): populations[].name, populations[].definition, populations[].n, populations[].criteria."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,15 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "populations[].name",
+          "populations[].definition",
+          "populations[].n",
+          "populations[].criteria"
+        ],
+        "match_mode": "superset",
+        "typed_values": true,
+        "row_key": "name"
       }
     }
   },
