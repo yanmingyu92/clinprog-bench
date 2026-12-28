@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract data standards used. Return: SDTM version (IG 3.1.2), ADaM version (IG 1.1), Define-XML version (2.0), MedDRA version (8.0), CDISC controlled terminology version, Pinnacle 21 compliance status. Return as JSON."
+    "prompt": "Extract data standards used. Return: SDTM version (IG 3.1.2), ADaM version (IG 1.1), Define-XML version (2.0), MedDRA version (8.0), CDISC controlled terminology version, Pinnacle 21 compliance status. Return as JSON. Use these JSON paths ([] denotes an array): sdtm_version, adam_version, define_xml_version, meddra_version, cdisc_ct_version, pinnacle_21_compliance."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,16 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "sdtm_version",
+          "adam_version",
+          "define_xml_version",
+          "meddra_version",
+          "cdisc_ct_version",
+          "pinnacle_21_compliance"
+        ],
+        "match_mode": "superset",
+        "typed_values": true
       }
     }
   },

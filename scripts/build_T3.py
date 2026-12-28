@@ -491,7 +491,7 @@ _ADAM_P: list[tuple[str, str, str, int, str, str]] = [
         "Time-to-Event Analysis",
         254,
         "complex",
-        "Extract ADTTE parameter definitions and censoring rules. Focus on PARAMCD values, CNSR censoring logic, AVAL time derivation, event date definitions, and treatment variables. Return as JSON with 'parameters' array.",
+        "Extract a parameters array with paramcd (code), param (label), cnsr_logic (event and censoring rule), and aval_unit (time unit) for each parameter. Return JSON.",
     ),
     (
         "adsl_treat",
@@ -571,7 +571,7 @@ _ADAM_P: list[tuple[str, str, str, int, str, str]] = [
         "Event Classification",
         254,
         "mixed",
-        "Extract ADTTE event and censoring definitions. Focus on CNSR values (0=event, 1=censored), EVNTDESC, and PARAM-specific censoring rules. Return as JSON with 'parameters' array.",
+        "Extract a parameters array with paramcd (code), param (label), and cnsr_logic (the parameter-specific rule for event and censored values of CNSR). Return JSON.",
     ),
     (
         "adadas_locf",
@@ -590,6 +590,100 @@ _ADAM_P: list[tuple[str, str, str, int, str, str]] = [
         "Extract ADLBC shift analysis variable derivation. Focus on SHIFT variable (baseline category to post-baseline category transition) and its relationship to ANRIND/BNRIND. Return as JSON with 'variables' array.",
     ),
 ]
+
+# Declare the assessed paths independently of the gold read at scoring time.
+_STUDY_SLOTS: dict[str, list[str]] = {
+    "treatment_groups": [
+        "treatment_groups[].group",
+        "treatment_groups[].armcd",
+        "treatment_groups[].trt01pn",
+        "treatment_groups[].route",
+        "treatment_groups[].planned_enrollment",
+    ],
+    "populations": [
+        "populations[].name",
+        "populations[].definition",
+        "populations[].n",
+        "populations[].criteria",
+    ],
+    "primary_endpoint": [
+        "primary_endpoint.name",
+        "primary_endpoint.measurement_tool",
+        "primary_endpoint.timepoint",
+        "primary_endpoint.statistical_method",
+        "primary_endpoint.missing_data",
+        "primary_endpoint.model_formula",
+        "primary_endpoint.type_iii_ss",
+        "primary_endpoint.weighting",
+    ],
+    "secondary_endpoints": [
+        "secondary_endpoints[].name",
+        "secondary_endpoints[].measurement_tool",
+        "secondary_endpoints[].timepoint",
+        "secondary_endpoints[].statistical_method",
+    ],
+    "study_design": [
+        "design_type",
+        "randomization_ratio",
+        "blinding_method",
+        "number_of_arms",
+        "treatment_duration",
+        "follow_up",
+        "number_of_sites",
+    ],
+    "schedule_assess": [
+        "visits[]",
+        "assessments_per_visit.Screening[]",
+        "assessments_per_visit.Baseline[]",
+        "assessments_per_visit.Week 8[]",
+        "assessments_per_visit.Week 16[]",
+        "assessments_per_visit.Week 24[]",
+        "assessments_per_visit.Follow-up[]",
+        "visit_windows.Week 8",
+        "visit_windows.Week 16",
+        "visit_windows.Week 24",
+    ],
+    "safety_spec": [
+        "ae_collection",
+        "teae_definition",
+        "sae_criteria",
+        "ae_severity_grading",
+        "causality_assessment",
+        "safety_populations[]",
+        "analysis_methods[]",
+    ],
+    "indications": [
+        "indication",
+        "target_population",
+        "age_range",
+        "mmse_score_range",
+        "diagnostic_criteria",
+        "key_exclusion_criteria[]",
+    ],
+    "data_standards": [
+        "sdtm_version",
+        "adam_version",
+        "define_xml_version",
+        "meddra_version",
+        "cdisc_ct_version",
+        "pinnacle_21_compliance",
+    ],
+    "sample_size": [
+        "planned_n_per_group",
+        "total_planned_n",
+        "actual_screened",
+        "actual_randomized",
+        "power_calculation.alpha",
+        "power_calculation.power",
+        "power_calculation.effect_size",
+        "power_calculation.dropout_assumption",
+    ],
+}
+_STUDY_ROW_KEYS = {
+    "treatment_groups": "armcd",
+    "populations": "name",
+    "secondary_endpoints": "name",
+}
 
 _STUDY_P: list[tuple[str, str, str, str]] = [
     (
@@ -821,8 +915,22 @@ def _build_scale() -> tuple[list[dict], dict[str, dict]]:
     # T3.2 ADaM scale tasks
     for name, DATASET, focus_label, records, complexity, prompt_focus in _ADAM_P:
         tid = f"T3.2.adam_{name}_extract.{idx:03d}"
-        # Determine oracle slots based on prompt focus keywords
-        if (
+        # These ADTTE records use param and cnsr_logic, not description.
+        options = {}
+        if name in {"adtte", "adtte_event"}:
+            oracle_slots = [
+                "parameters[].paramcd",
+                "parameters[].param",
+                "parameters[].cnsr_logic",
+            ]
+            if name == "adtte":
+                oracle_slots.append("parameters[].aval_unit")
+            match_mode = "exact"
+            options = {
+                "row_key": "paramcd",
+                "required_slots": ["parameters[].cnsr_logic"],
+            }
+        elif (
             "parameters" in prompt_focus.lower()
             and "visit_windows" not in prompt_focus.lower()
         ):
@@ -848,7 +956,11 @@ def _build_scale() -> tuple[list[dict], dict[str, dict]]:
                     f"This dataset contains {records} records. {prompt_focus}"
                 ),
                 gold_path=f"gold/{tid}/",
-                oracle_params={"slots": oracle_slots, "match_mode": match_mode},
+                oracle_params={
+                    "slots": oracle_slots,
+                    "match_mode": match_mode,
+                    **options,
+                },
             ),
         )
         # Build gold based on focus
@@ -858,6 +970,10 @@ def _build_scale() -> tuple[list[dict], dict[str, dict]]:
     # T3.3 Study metadata scale tasks
     for name, title, complexity, prompt_focus in _STUDY_P:
         tid = f"T3.3.{name}.{idx:03d}"
+        slots = _STUDY_SLOTS[name]
+        params = {"slots": slots, "match_mode": "superset", "typed_values": True}
+        if name in _STUDY_ROW_KEYS:
+            params["row_key"] = _STUDY_ROW_KEYS[name]
         tasks.append(
             _task(
                 task_id=tid,
@@ -869,9 +985,12 @@ def _build_scale() -> tuple[list[dict], dict[str, dict]]:
                     "fixtures/01_study_design/sap/CDISCPilot01_SAP.md",
                 ],
                 spec="fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-                prompt=prompt_focus,
+                prompt=prompt_focus
+                + " Use these JSON paths ([] denotes an array): "
+                + ", ".join(slots)
+                + ".",
                 gold_path=f"gold/{tid}/",
-                oracle_params={"slots": [], "match_mode": "superset"},
+                oracle_params=params,
             ),
         )
         gold[tid] = _build_study_scale_gold(name)

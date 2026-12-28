@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract secondary endpoint specifications from SAP. Return: list of secondary endpoints (CIBIC+, NPI-X, safety), their measurement tools, timepoints, and statistical methods. Return as JSON."
+    "prompt": "Extract secondary endpoint specifications from SAP. Return: list of secondary endpoints (CIBIC+, NPI-X, safety), their measurement tools, timepoints, and statistical methods. Return as JSON. Use these JSON paths ([] denotes an array): secondary_endpoints[].name, secondary_endpoints[].measurement_tool, secondary_endpoints[].timepoint, secondary_endpoints[].statistical_method."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,15 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "secondary_endpoints[].name",
+          "secondary_endpoints[].measurement_tool",
+          "secondary_endpoints[].timepoint",
+          "secondary_endpoints[].statistical_method"
+        ],
+        "match_mode": "superset",
+        "typed_values": true,
+        "row_key": "name"
       }
     }
   },

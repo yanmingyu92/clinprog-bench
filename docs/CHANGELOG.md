@@ -8,6 +8,17 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- [T3 scoring (#6)](https://github.com/yanmingyu92/clinprog-bench/issues/6).
+  T3.3 tasks 032–041 now declare their study fields and preserve the association
+  between each group and its values. Empty rubrics and unavailable reference
+  fields fail closed. ADTTE 019 and 029 now score the parameter code, label and
+  censoring rule. Only 019 requests and scores the time unit. The primary score
+  remains mean per-field set F1. Passing these two tasks also requires the
+  correct censoring rule. Both the reference clauses and the compact mapping
+  in ADaM Specifications §3.5 are accepted in either order. Other free-text
+  paraphrases can still lose credit. Run `uv run pytest -q tests/test_t3_scoring.py`
+  to check all 50 T3 references and empty objects through `extraction.json`.
+
 - Aligned the author and maintainer fields in the citation, package metadata,
   data card and Croissant record with the name Jaime Yan in the README and
   license. Earlier records used the name Yanming Yu for the same maintainer.
@@ -36,11 +47,10 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **Earlier leaderboard T2/T3 numbers may be understated.** Published T2/T3
-  results were produced under the old adapter instruction, so a model that
-  followed the adapter instead of each task's prompt was penalised on
-  severity (and on the `description` slot) through no fault of its own. Treat
-  those T2/T3 figures as a lower bound until the baselines are re-run with
-  this fix; the gold files and leaderboard results themselves are unchanged.
+- Historical T2 scores may be understated by the old severity vocabulary.
+  Earlier T3 scores can be biased in either direction. Empty study rubrics
+  awarded unearned credit, while ADTTE references received only partial
+  credit. Rerun on the same revision for comparisons. No historical scores
+  or reference answers were replaced.
 
 [Unreleased]: https://github.com/yanmingyu92/clinprog-bench/compare/master...HEAD

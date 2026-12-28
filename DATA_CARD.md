@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|
 | T1 Code Generation | T1.1 SDTM (22), T1.2 ADaM (18), T1.3 TLF (20) | 60 | `sas_program` / `r_program` / `python_program` | `slot_fill` | `codegen` |
 | T2 Code Review | T2.1 program review (25), T2.2 validation review (25) | 50 | `json` | `set_match` / `confusion_matrix` | `log_review` |
-| T3 Spec Interpretation | T3.1 SDTM extract (21), T3.2 ADaM extract (18), T3.3 TLF spec (11) | 50 | `json` | `set_match` | `spec_extract` |
+| T3 Spec Interpretation | T3.1 SDTM extract (21), T3.2 ADaM extract (18), T3.3 study metadata (11) | 50 | `json` | `slot_fill` | `spec_extract` |
 | T4 Documentation | T4.1 TLF (16), T4.2 dataset card (13), T4.3 synopsis (11) | 40 | `text` | `slot_fill` | `doc` |
 | T5 Debugging | T5.1 SDTM (17), T5.2 ADaM (17), T5.3 TLF (16) | 50 | `patch` (unified diff) | `patch_apply` | `debug` |
 | **Total** | | **250** | | | |
@@ -81,7 +81,7 @@
 
 **Out-of-scope uses.** This benchmark is **not** a substitute for regulatory validation. Passing ClinProg-Bench does **not** imply a system is fit for production use under FDA 21 CFR Part 11, ICH E9(R1), or any GxP regime. Task gold outputs are illustrative pedagogical references, not regulatory-grade deliverables.
 
-**Known limitations.** (i) The substrate (CDISC Pilot Project) covers a single therapeutic area (Alzheimer's disease) with one phase-II-style protocol; therapeutic-area diversity is the v1.1 roadmap item. (ii) The reference baseline is rules-based and scores 0.00 on every category by construction — non-trivial baselines are deferred to leaderboard submissions. (iii) T2 / T4 oracles use slot-fill rubrics that may under-credit semantically equivalent paraphrases; this is a known precision/recall trade-off documented per task.
+**Known limitations.** (i) The substrate (CDISC Pilot Project) covers a single therapeutic area (Alzheimer's disease) with one phase-II-style protocol; therapeutic-area diversity is the v1.1 roadmap item. (ii) The reference baseline is rules-based and scores 0.00 on every category by construction — non-trivial baselines are deferred to leaderboard submissions. (iii) T2 / T3 / T4 oracles use slot-fill rubrics that may under-credit semantically equivalent paraphrases; this is a known precision/recall trade-off documented per task.
 
 **Bias / fairness.** The substrate trial population reflects the demographics of the original CDISC Pilot Project (US Alzheimer's-disease patients, 2007 era). Models that overfit to this distribution may not generalise to other indications, populations, or therapeutic areas.
 

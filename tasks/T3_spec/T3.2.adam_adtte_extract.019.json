@@ -21,7 +21,7 @@
       "fixtures/05_adam/ADaM_Specifications.md"
     ],
     "spec": "fixtures/05_adam/ADaM_Specifications.md#ADTTE",
-    "prompt": "Extract the ADTTE (Time-to-Event Analysis) analysis dataset metadata. This dataset contains 254 records. Extract ADTTE parameter definitions and censoring rules. Focus on PARAMCD values, CNSR censoring logic, AVAL time derivation, event date definitions, and treatment variables. Return as JSON with 'parameters' array."
+    "prompt": "Extract the ADTTE (Time-to-Event Analysis) analysis dataset metadata. This dataset contains 254 records. Extract a parameters array with paramcd (code), param (label), cnsr_logic (event and censoring rule), and aval_unit (time unit) for each parameter. Return JSON."
   },
   "expected_outputs": {
     "kind": "json",
@@ -31,9 +31,15 @@
       "params": {
         "slots": [
           "parameters[].paramcd",
-          "parameters[].description"
+          "parameters[].param",
+          "parameters[].cnsr_logic",
+          "parameters[].aval_unit"
         ],
-        "match_mode": "exact"
+        "match_mode": "exact",
+        "row_key": "paramcd",
+        "required_slots": [
+          "parameters[].cnsr_logic"
+        ]
       }
     }
   },

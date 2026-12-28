@@ -22,7 +22,7 @@
       "fixtures/01_study_design/sap/CDISCPilot01_SAP.md"
     ],
     "spec": "fixtures/01_study_design/protocol/CDISCPilot01_Protocol.md",
-    "prompt": "Extract primary endpoint specification. Return: endpoint name (ADAS-Cog CFB Week 24), measurement tool (ADAS-Cog 11 items), timepoint (Week 24), statistical method (ANCOVA with treatment, site group, baseline), missing data (LOCF), model formula, Type III SS, proportional weighting. Return as JSON."
+    "prompt": "Extract primary endpoint specification. Return: endpoint name (ADAS-Cog CFB Week 24), measurement tool (ADAS-Cog 11 items), timepoint (Week 24), statistical method (ANCOVA with treatment, site group, baseline), missing data (LOCF), model formula, Type III SS, proportional weighting. Return as JSON. Use these JSON paths ([] denotes an array): primary_endpoint.name, primary_endpoint.measurement_tool, primary_endpoint.timepoint, primary_endpoint.statistical_method, primary_endpoint.missing_data, primary_endpoint.model_formula, primary_endpoint.type_iii_ss, primary_endpoint.weighting."
   },
   "expected_outputs": {
     "kind": "json",
@@ -30,8 +30,18 @@
     "oracle": {
       "type": "slot_fill",
       "params": {
-        "slots": [],
-        "match_mode": "superset"
+        "slots": [
+          "primary_endpoint.name",
+          "primary_endpoint.measurement_tool",
+          "primary_endpoint.timepoint",
+          "primary_endpoint.statistical_method",
+          "primary_endpoint.missing_data",
+          "primary_endpoint.model_formula",
+          "primary_endpoint.type_iii_ss",
+          "primary_endpoint.weighting"
+        ],
+        "match_mode": "superset",
+        "typed_values": true
       }
     }
   },
