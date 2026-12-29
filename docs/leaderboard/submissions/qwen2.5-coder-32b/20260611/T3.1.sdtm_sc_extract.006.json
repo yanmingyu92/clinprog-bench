@@ -1,0 +1,20 @@
+{
+  "task_id": "T3.1.sdtm_sc_extract.006",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "review.json": "{\n  \"variables\": [\n    {\n      \"variable\": \"SCTESTCD\",\n      \"label\": \"Subject Characteristic Test Code\",\n      \"type\": \"Char\",\n      \"length\": 20,\n      \"origin\": \"Assigned\",\n      \"notes: Code for the subject characteristic test\"\n    },\n    {\n      \"variable\": \"SCTEST\",\n      \"label\": \"Subject Characteristic Test\",\n      \"type\": \"Char\",\n      \"length\": 40,\n      \"origin\": \"Assigned\",\n      \"notes\": \"Description of the subject characteristic test\"\n    },\n    {\n      \"variable\": \"SCORRES\",\n      \"label\": \"Subject Characteristic Result\",\n      \"type\": \"Char\",\n      \"length\": 200,\n      \"origin\": \"Collected\",\n      \"notes\": \"Result of the subject characteristic test\"\n    },\n    {\n      \"variable\": \"SCSTRESC\",\n      \"label\": \"Subject Characteristic Result Standardized\",\n      \"type\": \"Char\",\n      \"length\": 200,\n      \"origin\": \"Derived\",\n      \"notes: Standardized result of the subject characteristic test\"\n    }\n  ]\n}"
+  },
+  "metadata": {
+    "wall_time_seconds": "10.98",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "2717",
+    "completion_tokens": "252"
+  },
+  "score": {
+    "task_id": "T3.1.sdtm_sc_extract.006",
+    "category": "T3",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {}
+  }
+}

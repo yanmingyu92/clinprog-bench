@@ -1,0 +1,20 @@
+{
+  "task_id": "T3.2.adam_adadas_param_extract.026",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "review.json": "```json\n{\n  \"variables\": [\n    {\n      \"paramcd\": \"ACTOT\",\n      \"param\": \"ADAS-Cog Total Score\",\n      \"description\": \"Total score of the Alzheimer's Disease Assessment Scale - Cognitive subscale.\",\n      \"scoring_rule\": \"Sum of scores from ACITM1 to ACITM11.\",\n      \"range\": \"0 to"
+  },
+  "metadata": {
+    "wall_time_seconds": "5.52",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T3.2.adam_adadas_param_extract.026",
+    "category": "T3",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {}
+  }
+}

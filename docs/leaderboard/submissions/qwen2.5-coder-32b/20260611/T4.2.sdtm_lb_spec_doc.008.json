@@ -1,0 +1,27 @@
+{
+  "task_id": "T4.2.sdtm_lb_spec_doc.008",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "document.md": "### SDTM LB Domain Specification Document\n\n#### 1. Introduction\nThis document specifies the mapping and handling of laboratory test results for the SDTM LB domain, encompassing 54,"
+  },
+  "metadata": {
+    "wall_time_seconds": "4.76",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T4.2.sdtm_lb_spec_doc.008",
+    "category": "T4",
+    "pass": true,
+    "primary": 0.6,
+    "secondary": {
+      "title": 1.0,
+      "specification_summary": 1.0,
+      "data_standards": 0.0,
+      "variable_inventory": 0.0,
+      "compliance_status": 1.0,
+      "style_lint": 1.0
+    }
+  }
+}

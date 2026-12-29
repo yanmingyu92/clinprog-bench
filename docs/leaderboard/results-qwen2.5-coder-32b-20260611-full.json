@@ -1,0 +1,2810 @@
+{
+  "agent_name": "qwen2.5-coder-32b",
+  "run_date": "20260611",
+  "seed": 20260427,
+  "per_category": "all",
+  "n_tasks": 250,
+  "wall_time_seconds": 3001.78,
+  "macro_score": 0.1758,
+  "category_means": {
+    "T1": 0.2375,
+    "T2": 0.1007,
+    "T3": 0.046,
+    "T4": 0.4946,
+    "T5": 0.0
+  },
+  "results": [
+    {
+      "task_id": "T1.1.sdtm_ae_gen.001",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "meddra_hierarchy": 0.0,
+        "seriousness_flag_logic": 0.0,
+        "date_handling": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_cm_gen.002",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "cm_variable_mapping": 0.0,
+        "cm_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_dm_gen.001",
+      "category": "T1",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "usubjid_derivation": 1.0,
+        "arm_mapping_logic": 1.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_ds_gen.003",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "ds_variable_mapping": 0.0,
+        "ds_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_ex_gen.004",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "ex_variable_mapping": 0.0,
+        "ex_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_lb_gen.001",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "testcd_mapping": 0.0,
+        "unit_conversion_logic": 0.0,
+        "reference_range_handling": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_mh_gen.005",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "mh_variable_mapping": 0.0,
+        "mh_derivation_logic": 1.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_qs_gen.006",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "qs_variable_mapping": 0.0,
+        "qs_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_relrec_gen.010",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "relrec_variable_mapping": 0.0,
+        "relrec_derivation_logic": 1.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_sc_gen.007",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "sc_variable_mapping": 0.0,
+        "sc_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_se_gen.009",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "se_variable_mapping": 0.0,
+        "se_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_suppae_gen.017",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "suppae_variable_mapping": 0.0,
+        "suppae_derivation_logic": 1.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_suppdm_gen.016",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "suppdm_variable_mapping": 0.0,
+        "suppdm_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_suppds_gen.018",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "suppds_variable_mapping": 0.0,
+        "suppds_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_supplb_gen.019",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "supplb_variable_mapping": 0.0,
+        "supplb_derivation_logic": 1.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_sv_gen.008",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "sv_variable_mapping": 0.0,
+        "sv_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_ta_gen.011",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "ta_variable_mapping": 0.0,
+        "ta_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_te_gen.012",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "te_variable_mapping": 0.0,
+        "te_derivation_logic": 1.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_ti_gen.013",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "ti_variable_mapping": 0.0,
+        "ti_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_ts_gen.014",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "ts_variable_mapping": 0.0,
+        "ts_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_tv_gen.015",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "tv_variable_mapping": 0.0,
+        "tv_derivation_logic": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.1.sdtm_vs_gen.001",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "testcd_mapping": 0.0,
+        "baseline_flag_logic": 1.0,
+        "unit_standardization": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adadas_comp_gen.034",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adadas_comp_derivation_logic": 1.0,
+        "adadas_comp_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adadas_gen.001",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "paramcd_definitions": 0.0,
+        "visit_windowing_logic": 0.0,
+        "locf_imputation": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adadas_item_gen.029",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adadas_item_derivation_logic": 1.0,
+        "adadas_item_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adadas_vw_gen.024",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adadas_vw_derivation_logic": 1.0,
+        "adadas_vw_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adae_cq_gen.023",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adae_cq_derivation_logic": 1.0,
+        "adae_cq_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adae_gen.001",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "trtemfl_derivation": 1.0,
+        "relative_day_calculation": 0.0,
+        "treatment_propagation": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adae_rel_gen.033",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adae_rel_derivation_logic": 1.0,
+        "adae_rel_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adae_sev_gen.028",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adae_sev_derivation_logic": 1.0,
+        "adae_sev_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adlbc_gen.020",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adlbc_derivation_logic": 1.0,
+        "adlbc_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adlbc_rr_gen.025",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adlbc_rr_derivation_logic": 1.0,
+        "adlbc_rr_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adlbc_shift_gen.030",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adlbc_shift_derivation_logic": 1.0,
+        "adlbc_shift_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adsl_bl_gen.027",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adsl_bl_derivation_logic": 1.0,
+        "adsl_bl_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adsl_disp_gen.022",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adsl_disp_derivation_logic": 1.0,
+        "adsl_disp_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adsl_dur_gen.032",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adsl_dur_derivation_logic": 1.0,
+        "adsl_dur_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adsl_gen.001",
+      "category": "T1",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "treatment_derivation": 1.0,
+        "population_flag_logic": 1.0,
+        "baseline_measure_handling": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adtte_cr_gen.031",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adtte_cr_derivation_logic": 1.0,
+        "adtte_cr_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adtte_gen.021",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adtte_derivation_logic": 1.0,
+        "adtte_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.2.adam_adtte_sub_gen.026",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "required_variables[]": 0.0,
+        "adtte_sub_derivation_logic": 1.0,
+        "adtte_sub_key_mappings": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_ae_gen.001",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "teae_filter": 0.0,
+        "percent_threshold": 0.0,
+        "sorting_logic": 1.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_ae_overview_gen.036",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "ae_overview_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_ae_severity_gen.051",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "ae_severity_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_cfb_gen.040",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "cfb_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_conmed_gen.038",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "conmed_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_demo_gen.001",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "population_filter": 0.0,
+        "continuous_stats": 0.0,
+        "categorical_stats": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_disposition_gen.037",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "disposition_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_ecg_gen.045",
+      "category": "T1",
+      "pass": true,
+      "primary": 0.75,
+      "secondary": {
+        "population_filter": 0.0,
+        "ecg_analysis_logic": 1.0,
+        "table_structure": 1.0,
+        "output_format": 1.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_exposure_gen.041",
+      "category": "T1",
+      "pass": true,
+      "primary": 0.75,
+      "secondary": {
+        "population_filter": 0.0,
+        "exposure_analysis_logic": 1.0,
+        "table_structure": 1.0,
+        "output_format": 1.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_forest_gen.048",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "forest_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_km_gen.001",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "km_model_specification": 0.0,
+        "risk_table_logic": 1.0,
+        "log_rank_test": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_lab_summary_gen.039",
+      "category": "T1",
+      "pass": true,
+      "primary": 0.75,
+      "secondary": {
+        "population_filter": 0.0,
+        "lab_summary_analysis_logic": 1.0,
+        "table_structure": 1.0,
+        "output_format": 1.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_medhist_gen.044",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "medhist_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_primary_gen.035",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "primary_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_protocol_dev_gen.047",
+      "category": "T1",
+      "pass": true,
+      "primary": 0.75,
+      "secondary": {
+        "population_filter": 0.0,
+        "protocol_dev_analysis_logic": 1.0,
+        "table_structure": 1.0,
+        "output_format": 1.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_responder_gen.042",
+      "category": "T1",
+      "pass": true,
+      "primary": 0.75,
+      "secondary": {
+        "population_filter": 0.0,
+        "responder_analysis_logic": 1.0,
+        "table_structure": 1.0,
+        "output_format": 1.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_safety_sum_gen.050",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "safety_sum_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_screen_gen.046",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "screen_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_shift_gen.043",
+      "category": "T1",
+      "pass": true,
+      "primary": 0.75,
+      "secondary": {
+        "population_filter": 0.0,
+        "shift_analysis_logic": 1.0,
+        "table_structure": 1.0,
+        "output_format": 1.0
+      }
+    },
+    {
+      "task_id": "T1.3.tlf_visit_comp_gen.049",
+      "category": "T1",
+      "pass": false,
+      "primary": 0.25,
+      "secondary": {
+        "population_filter": 0.0,
+        "visit_comp_analysis_logic": 1.0,
+        "table_structure": 0.0,
+        "output_format": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.adadas_r_review.019",
+      "category": "T2",
+      "pass": true,
+      "primary": 0.8,
+      "secondary": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "tp": 2.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.adae_r_review.018",
+      "category": "T2",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "tp": 1.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 1.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.adlbc_r_review.020",
+      "category": "T2",
+      "pass": true,
+      "primary": 0.8,
+      "secondary": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "tp": 2.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.adsl_r_review.017",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.adtte_r_review.021",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.ae_v2_review.011",
+      "category": "T2",
+      "pass": true,
+      "primary": 0.8,
+      "secondary": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "tp": 2.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "issues[].severity": 1.0,
+        "issues[].category": 1.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.cm_review.002",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.dm_v2_review.010",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.ds_review.003",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.ex_review.004",
+      "category": "T2",
+      "pass": true,
+      "primary": 0.8,
+      "secondary": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "tp": 2.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 1.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.lb_v2_review.009",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.mh_review.005",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.qs_review.006",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.r_ae_review.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.r_dm_review.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.r_path_review.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.r_sdtmspec_review.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.r_vs_review.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.relrec_review.016",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.sc_review.007",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 1.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.suppae_review.014",
+      "category": "T2",
+      "pass": true,
+      "primary": 0.6666666666666666,
+      "secondary": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "tp": 1.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "issues[].severity": 1.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.suppdm_review.013",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "issues[].severity": 1.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.supplb_review.015",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "issues[].severity": 0.0,
+        "issues[].category": 0.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.1.sv_review.008",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.1.vs_v2_review.012",
+      "category": "T2",
+      "pass": true,
+      "primary": 0.6666666666666666,
+      "secondary": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "tp": 1.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "issues[].severity": 1.0,
+        "issues[].category": 1.0,
+        "issues[].description": 0.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_adam_bds.030",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "findings[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_adsl_subj.040",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "findings[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_ancova.036",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "alignment_checks[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_cm_consist.022",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_date_impute.027",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "findings[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_define_sync.032",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_doc_checklist.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_ds_reason.035",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_ex_adsl.025",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_lb_ref_range.026",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_locf_impl.037",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "findings[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_meddra_ver.039",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_p21_comply.041",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "findings[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_pop_flags.023",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "findings[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_qs_score.034",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_quality_review.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_race_ethnic.038",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "findings[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_sap_mock_align.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 1.0,
+        "fn": 0.0,
+        "alignment_checks[].element": 0.0,
+        "alignment_checks[].consistent": 0.0,
+        "alignment_checks[].notes": 0.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_sap_safety.029",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "alignment_checks[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_sap_secondary.028",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "alignment_checks[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_subject_trace.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_supp_qual.031",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "findings[].*": 1.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_tlf_values.033",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T2.2.val_treatment_review.001",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "coding_issues[].variable": 0.0,
+        "coding_issues[].dataset": 0.0,
+        "coding_issues[].severity": 0.0
+      }
+    },
+    {
+      "task_id": "T2.2.val_visit_consist.024",
+      "category": "T2",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_ae_extract.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_cm_extract.002",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_dm_extract.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_domain_list.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_ds_extract.003",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_ex_extract.001",
+      "category": "T3",
+      "pass": true,
+      "primary": 0.8333333333333334,
+      "secondary": {
+        "variables[].variable_name": 0.7499999999999999,
+        "variables[].variable_name_precision": 1.0,
+        "variables[].variable_name_recall": 0.6,
+        "variables[].type": 1.0,
+        "variables[].type_precision": 1.0,
+        "variables[].type_recall": 1.0,
+        "variables[].label": 0.7499999999999999,
+        "variables[].label_precision": 1.0,
+        "variables[].label_recall": 0.6,
+        "micro_f1": 0.7777777777777778,
+        "exact_match": 0.0
+      }
+    },
+    {
+      "task_id": "T3.1.sdtm_lb_extract.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_mh_extract.004",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_qs_extract.005",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_relrec_extract.014",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_sc_extract.006",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_se_extract.008",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_suppae_extract.016",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_suppdm_extract.015",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_supplb_extract.017",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_sv_extract.007",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.46666666666666673,
+      "secondary": {
+        "variables[].variable_name": 0.0,
+        "variables[].variable_name_precision": 0.0,
+        "variables[].variable_name_recall": 0.0,
+        "variables[].type": 1.0,
+        "variables[].type_precision": 1.0,
+        "variables[].type_recall": 1.0,
+        "variables[].label": 0.4000000000000001,
+        "variables[].label_precision": 0.4,
+        "variables[].label_recall": 0.4,
+        "micro_f1": 0.4210526315789474,
+        "exact_match": 0.0
+      }
+    },
+    {
+      "task_id": "T3.1.sdtm_ta_extract.009",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_te_extract.010",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_ti_extract.011",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_ts_extract.012",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.1.sdtm_tv_extract.013",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adadas_extract.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adadas_locf_extract.030",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "variables[].variable_name": 0.0,
+        "variables[].variable_name_precision": 0.0,
+        "variables[].variable_name_recall": 0.0,
+        "variables[].derivation_notes": 0.0,
+        "variables[].derivation_notes_precision": 0.0,
+        "variables[].derivation_notes_recall": 0.0,
+        "micro_f1": 0.0,
+        "exact_match": 0.0
+      }
+    },
+    {
+      "task_id": "T3.2.adam_adadas_param_extract.026",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adadas_visit_extract.027",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adae_extract.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adae_flag_extract.025",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adae_treat_extract.024",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "variables[].variable_name": 0.0,
+        "variables[].variable_name_precision": 0.0,
+        "variables[].variable_name_recall": 0.0,
+        "variables[].derivation_notes": 0.0,
+        "variables[].derivation_notes_precision": 0.0,
+        "variables[].derivation_notes_recall": 0.0,
+        "micro_f1": 0.0,
+        "exact_match": 0.0
+      }
+    },
+    {
+      "task_id": "T3.2.adam_adlbc_extract.018",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adlbc_ref_extract.028",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adlbc_shift_extract.031",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "variables[].variable_name": 0.0,
+        "variables[].variable_name_precision": 0.0,
+        "variables[].variable_name_recall": 0.0,
+        "variables[].derivation_notes": 0.0,
+        "variables[].derivation_notes_precision": 0.0,
+        "variables[].derivation_notes_recall": 0.0,
+        "micro_f1": 0.0,
+        "exact_match": 0.0
+      }
+    },
+    {
+      "task_id": "T3.2.adam_adsl_bl_extract.022",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adsl_disp_extract.023",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "variables[].variable_name": 0.0,
+        "variables[].variable_name_precision": 0.0,
+        "variables[].variable_name_recall": 0.0,
+        "variables[].derivation_notes": 0.0,
+        "variables[].derivation_notes_precision": 0.0,
+        "variables[].derivation_notes_recall": 0.0,
+        "micro_f1": 0.0,
+        "exact_match": 0.0
+      }
+    },
+    {
+      "task_id": "T3.2.adam_adsl_extract.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adsl_pop_extract.021",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adsl_treat_extract.020",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adtte_event_extract.029",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adtte_extract.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.2.adam_adtte_extract.019",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.data_standards.040",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.indications.039",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.populations.033",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.primary_endpoint.034",
+      "category": "T3",
+      "pass": true,
+      "primary": 1.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.safety_spec.038",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.sample_size.041",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.schedule_assess.037",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.secondary_endpoints.035",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.study_design.036",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.study_design_meta.001",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T3.3.treatment_groups.032",
+      "category": "T3",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {}
+    },
+    {
+      "task_id": "T4.1.tlf_ae_doc.001",
+      "category": "T4",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "tables[].title": 0.0,
+        "tables[].population": 0.0,
+        "tables[].row_categories": 0.0,
+        "tables[].data_source": 0.0,
+        "style_lint": 0.9574468085106383
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_ae_overview_doc.002",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9777777777777777
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_ae_severity_doc.013",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9166666666666666
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_cfb_doc.006",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9090909090909091
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_conmed_doc.004",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_demo_doc.001",
+      "category": "T4",
+      "pass": false,
+      "primary": 0.16666666666666666,
+      "secondary": {
+        "title": 0.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 0.0,
+        "footnotes": 0.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_disposition_doc.003",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_exposure_doc.007",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9714285714285714
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_km_doc.001",
+      "category": "T4",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "title": 0.0,
+        "population": 0.0,
+        "endpoint": 0.0,
+        "treatment_display": 0.0,
+        "statistical_summary": 0.0,
+        "data_source": 0.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_lab_summary_doc.005",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.875
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_medhist_doc.010",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9230769230769231
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_primary_doc.001",
+      "category": "T4",
+      "pass": false,
+      "primary": 0.16666666666666666,
+      "secondary": {
+        "title": 0.0,
+        "population": 0.0,
+        "analysis_model": 0.0,
+        "missing_data_method": 1.0,
+        "data_source": 0.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9583333333333334
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_responder_doc.008",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.75
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_safety_sum_doc.012",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9655172413793104
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_screen_doc.011",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9565217391304348
+      }
+    },
+    {
+      "task_id": "T4.1.tlf_shift_doc.009",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.5,
+      "secondary": {
+        "title": 1.0,
+        "population": 0.0,
+        "data_source": 0.0,
+        "treatment_groups": 1.0,
+        "row_specifications": 1.0,
+        "footnotes": 0.0,
+        "style_lint": 0.9375
+      }
+    },
+    {
+      "task_id": "T4.2.adam_adadas_spec_doc.007",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.2.adam_adae_spec_doc.009",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 0.9642857142857143
+      }
+    },
+    {
+      "task_id": "T4.2.adam_adlbc_spec_doc.011",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 0.9833333333333333
+      }
+    },
+    {
+      "task_id": "T4.2.adam_adsl_spec_doc.005",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 0.975
+      }
+    },
+    {
+      "task_id": "T4.2.adam_adtte_spec_doc.010",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 0.9761904761904762
+      }
+    },
+    {
+      "task_id": "T4.2.adam_inv_doc.003",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.2.dataset_card_doc.001",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.7142857142857143,
+      "secondary": {
+        "study_overview.study_id": 1.0,
+        "study_overview.phase": 1.0,
+        "study_overview.indication": 1.0,
+        "subject_populations": 0.0,
+        "sdtm_dataset_count": 1.0,
+        "adam_dataset_count": 1.0,
+        "data_standards": 0.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.2.define_adam_doc.001",
+      "category": "T4",
+      "pass": false,
+      "primary": 0.2,
+      "secondary": {
+        "define_xml_version": 1.0,
+        "odm_schema_version": 0.0,
+        "dataset_inventory": 0.0,
+        "compliance_standards": 0.0,
+        "primary_endpoint_lineage": 0.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.2.define_sdtm_doc.001",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.7142857142857143,
+      "secondary": {
+        "define_xml_version": 1.0,
+        "odm_schema_version": 0.0,
+        "itemgroup_count": 1.0,
+        "itemdef_count": 1.0,
+        "codelist_count": 1.0,
+        "meddra_version": 0.0,
+        "compliance_standard": 1.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.2.sdtm_ae_spec_doc.004",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 0.9333333333333333
+      }
+    },
+    {
+      "task_id": "T4.2.sdtm_inv_doc.002",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 0.9285714285714286
+      }
+    },
+    {
+      "task_id": "T4.2.sdtm_lb_spec_doc.008",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.2.sdtm_vs_spec_doc.006",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "specification_summary": 1.0,
+        "data_standards": 0.0,
+        "variable_inventory": 0.0,
+        "compliance_status": 1.0,
+        "style_lint": 0.9830508474576272
+      }
+    },
+    {
+      "task_id": "T4.3.study_synopsis.001",
+      "category": "T4",
+      "pass": false,
+      "primary": 0.2222222222222222,
+      "secondary": {
+        "study_title": 1.0,
+        "study_id": 0.0,
+        "phase": 0.0,
+        "indication": 0.0,
+        "objectives.primary": 1.0,
+        "study_design": 0.0,
+        "treatment_groups": 0.0,
+        "primary_endpoint": 0.0,
+        "analysis_populations": 0.0,
+        "style_lint": 0.9
+      }
+    },
+    {
+      "task_id": "T4.3.val_adam_rules_doc.008",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "validation_scope": 1.0,
+        "methodology": 0.0,
+        "check_categories": 0.0,
+        "findings_summary": 1.0,
+        "style_lint": 0.9523809523809523
+      }
+    },
+    {
+      "task_id": "T4.3.val_checklist_doc.001",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "protocol_sap_alignment_sections": 1.0,
+        "sap_mock_alignment_sections": 1.0,
+        "mock_tlf_alignment_sections": 1.0,
+        "analysis_logic_verification": 0.0,
+        "total_checks": 0.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.3.val_data_lineage_doc.002",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "validation_scope": 1.0,
+        "methodology": 0.0,
+        "check_categories": 0.0,
+        "findings_summary": 1.0,
+        "style_lint": 0.9375
+      }
+    },
+    {
+      "task_id": "T4.3.val_mock_inventory_doc.005",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "validation_scope": 1.0,
+        "methodology": 0.0,
+        "check_categories": 0.0,
+        "findings_summary": 1.0,
+        "style_lint": 0.9444444444444444
+      }
+    },
+    {
+      "task_id": "T4.3.val_plan_doc.001",
+      "category": "T4",
+      "pass": false,
+      "primary": 0.2,
+      "secondary": {
+        "validation_layers": 0.0,
+        "automated_scripts": 1.0,
+        "check_categories": 0.0,
+        "execution_phases": 0.0,
+        "methodology_summary": 0.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.3.val_protocol_sap_doc.006",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "validation_scope": 1.0,
+        "methodology": 0.0,
+        "check_categories": 0.0,
+        "findings_summary": 1.0,
+        "style_lint": 0.9767441860465116
+      }
+    },
+    {
+      "task_id": "T4.3.val_quality_metrics_doc.009",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "validation_scope": 1.0,
+        "methodology": 0.0,
+        "check_categories": 0.0,
+        "findings_summary": 1.0,
+        "style_lint": 0.85
+      }
+    },
+    {
+      "task_id": "T4.3.val_sap_analysis_doc.004",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "validation_scope": 1.0,
+        "methodology": 0.0,
+        "check_categories": 0.0,
+        "findings_summary": 1.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.3.val_sdtm_rules_doc.007",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "validation_scope": 1.0,
+        "methodology": 0.0,
+        "check_categories": 0.0,
+        "findings_summary": 1.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T4.3.val_treatment_doc_doc.003",
+      "category": "T4",
+      "pass": true,
+      "primary": 0.6,
+      "secondary": {
+        "title": 1.0,
+        "validation_scope": 1.0,
+        "methodology": 0.0,
+        "check_categories": 0.0,
+        "findings_summary": 1.0,
+        "style_lint": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_ae_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_ae_v2_debug.010",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_cm_debug.002",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_dm_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_dm_v2_debug.009",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_ds_debug.003",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_ex_debug.004",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_lb_v2_debug.011",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_mh_debug.005",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_qs_debug.006",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_sc_debug.007",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_suppae_debug.014",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_suppdm_debug.013",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_supplb_debug.015",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_sv_debug.008",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_vs_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.1.sdtm_vs_v2_debug.012",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adadas_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adadas_v2_debug.006",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adadas_v3_debug.011",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adadas_v4_debug.014",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adae_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adae_v2_debug.005",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adae_v3_debug.010",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adlbc_debug.002",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adlbc_v2_debug.007",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adlbc_v3_debug.012",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adsl_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adsl_v2_debug.004",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adsl_v3_debug.009",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adsl_v4_debug.015",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adtte_debug.003",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adtte_v2_debug.008",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.2.adam_adtte_v3_debug.013",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_ae_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 0.5
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_ae_overview_debug.002",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_ae_severity_v2_debug.012",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_cfb_debug.004",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_conmed_debug.008",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_demo_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_disposition_debug.003",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_exposure_debug.009",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_forest_debug.013",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_km_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_lab_summary_debug.005",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_medhist_debug.010",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_primary_debug.001",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_primary_v2_debug.011",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_responder_debug.006",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    },
+    {
+      "task_id": "T5.3.tlf_shift_table_debug.007",
+      "category": "T5",
+      "pass": false,
+      "primary": 0.0,
+      "secondary": {
+        "matched_fixes": 0.0,
+        "loc_penalty": 1.0
+      }
+    }
+  ]
+}

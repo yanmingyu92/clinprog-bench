@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.3.tlf_primary_gen.035",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "main.sas": "```r\n# Load necessary libraries\nlibrary(rtables)\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(emmeans)\nlibrary(nlme)\n\n# Read ADADAS dataset\nadadas <- read.csv(\"path/to/ADADAS.csv\")\n\n# Read ADSL dataset for population definition\nadsl <- read.csv(\"path/to/ADSL.csv\")\n\n# Filter to Efficacy population\nefficacy_population <- adsl %>%\n  filter(POPFL == 'Y')\n\n# Merge ADADAS with ADSL to filter to Efficacy population\nadadas_eff <- adadas %>%\n  inner_join(efficacy_population, by = \"USUBJID\")\n\n# Perform LOCF imputation\nadadas_eff_locf <- adadas_eff %>%\n  group_by(USUBJID, ARM) %>%\n  arrange(VISNUM) %>%\n  mutate(ADAS11_LOCF = ifelse(is.na(ADAS"
+  },
+  "metadata": {
+    "wall_time_seconds": "8.95",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T1.3.tlf_primary_gen.035",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.25,
+    "secondary": {
+      "population_filter": 0.0,
+      "primary_analysis_logic": 1.0,
+      "table_structure": 0.0,
+      "output_format": 0.0
+    }
+  }
+}

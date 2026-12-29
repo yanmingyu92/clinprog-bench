@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.1.sdtm_relrec_gen.010",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "main.sas": "```sas\n/* SAS Program to Create SDTM RELREC Domain Dataset */\n\n/* Step 1: Read raw related records data */\nproc import datafile=\"path_to_raw_data/related_records_raw.csv\"\n    out=work.raw_relrec\n    dbms=csv\n    replace;\n    getnames=yes;\nrun;\n\n/* Step 2: Derive USUBJID and RELRECSEQ (sequential numbering per subject) */\ndata work.relrec;\n    set work.raw_relrec;\n    by subject_id;\n    retain relrecseq;\n    if first.subject_id then relrecseq=0;\n    relrecseq+1;\n    usubjid = put(subject_id, z6.);\n    drop subject_id;\nrun;\n\n/* Step 3: Map key variables: RDOMAIN, USUBJID, IDVAR, IDVARVAL, RELTYPE, RELID */\ndata work.relrec;\n    set work.relrec;\n    rdomain = 'AE'; /* Example domain, adjust as necessary */\n    idvar = 'AESEQ'; /* Example ID variable, adjust as necessary */\n    idvarval = put(aeseq, best12.); /* Example ID variable value, adjust as necessary */\n    reltype = 'REF'; /* Example relationship type, adjust as necessary */\n    relid = put(ref_aeseq, best12.); /* Example related ID, adjust as necessary */\n    drop aeseq ref_aeseq; /* Drop raw variables used for mapping */\nrun;\n\n/* Step 4: Handle inter-domain relationship identification, RELID assignment, IDVAR mapping */\n/* This step assumes that the relationships and mappings are predefined and correctly handled in the data */\n/* Additional logic can be added here if needed */\n\n/* Step 5: Apply variable attributes per SDTM specification */\ndata sdtm.relrec;\n    set work.relrec;\n    length rdomain $2 idvar $"
+  },
+  "metadata": {
+    "wall_time_seconds": "14.73",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T1.1.sdtm_relrec_gen.010",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.25,
+    "secondary": {
+      "required_variables[]": 0.0,
+      "relrec_variable_mapping": 0.0,
+      "relrec_derivation_logic": 1.0,
+      "output_format": 0.0
+    }
+  }
+}

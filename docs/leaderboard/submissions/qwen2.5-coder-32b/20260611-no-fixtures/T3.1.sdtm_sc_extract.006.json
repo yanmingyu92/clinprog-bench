@@ -1,0 +1,32 @@
+{
+  "task_id": "T3.1.sdtm_sc_extract.006",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "review.json": "{\"variables\": [{\"name\": \"SCTESTCD\", \"label\": \"Subject Characteristic Test Code\", \"type\": \"string\", \"description\": \"A coded value for the subject characteristic being measured or observed.\"}, {\"name\": \"SCTEST\", \"label\": \"Subject Characteristic Test\", \"type\": \"string\", \"description\": \"A value for the subject characteristic being measured or observed, as presented in the source document.\"}, {\"name\": \"SCORRES\", \"label\": \"Subject Characteristic Result\", \"type\": \"string\", \"description\": \"The result of the subject characteristic test as reported in the source document.\"}, {\"name\": \"SCSTRESC\", \"label\": \"Subject Characteristic Standardized Result\", \"type\": \"string\", \"description\": \"The standardized result of the subject characteristic test.\"}]}"
+  },
+  "metadata": {
+    "wall_time_seconds": "8.38",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "195",
+    "completion_tokens": "175"
+  },
+  "score": {
+    "task_id": "T3.1.sdtm_sc_extract.006",
+    "category": "T3",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {
+      "variables[].variable_name": 0.0,
+      "variables[].variable_name_precision": 0.0,
+      "variables[].variable_name_recall": 0.0,
+      "variables[].type": 0.0,
+      "variables[].type_precision": 0.0,
+      "variables[].type_recall": 0.0,
+      "variables[].label": 0.0,
+      "variables[].label_precision": 0.0,
+      "variables[].label_recall": 0.0,
+      "micro_f1": 0.0,
+      "exact_match": 0.0
+    }
+  }
+}

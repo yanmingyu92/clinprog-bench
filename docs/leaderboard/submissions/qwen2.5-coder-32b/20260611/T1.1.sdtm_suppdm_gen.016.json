@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.1.sdtm_suppdm_gen.016",
+  "agent_name": "qwen2.5-coder-32b",
+  "outputs": {
+    "main.sas": "```sas\n/* SAS Program to Create SDTM SUPPDM Domain Dataset */\n\n/* Step 1: Read raw supplemental DM data */\nproc import datafile=\"path_to_raw_data/suppdm_raw.csv\"\n    out=work.suppdm_raw\n    dbms=csv\n    replace;\n    getnames=yes;\nrun;\n\n/* Step 2: Derive USUBJID and SUPPDMSEQ (sequential numbering per subject) */\ndata work.suppdm;\n    set work.suppdm_raw;\n    by usubjid;\n    length usubjid $"
+  },
+  "metadata": {
+    "wall_time_seconds": "7.06",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T1.1.sdtm_suppdm_gen.016",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.0,
+    "secondary": {
+      "required_variables[]": 0.0,
+      "suppdm_variable_mapping": 0.0,
+      "suppdm_derivation_logic": 0.0,
+      "output_format": 0.0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "T1.2.adam_adlbc_shift_gen.030",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "main.sas": "```r\n# Load necessary libraries\nlibrary(admiral)\nlibrary(haven)\nlibrary(dplyr)\n\n# Set working directory\nsetwd(\"path/to/your/data\")\n\n# Read relevant SDTM datasets\nadsl <- read_xpt(\"ADSL.xpt\")\nadlb <- read_xpt(\"ADLB.xpt\")\n\n# Merge ADSL and ADLB datasets\nadlb_adsl <- adlb %>%\n  inner_join(adsl, by = \"USUBJID\")\n\n# Derive key variables\nadlb_adsl <- adlb_adsl %>%\n  mutate(\n    SHIFT = case_when(\n      AVAL < BLBASE ~ \"Decrease\",\n      AVAL > BLBASE ~ \"Increase\",\n      TRUE ~ \"No Change\"\n    ),\n    ANRIND = ifelse(AVAL < BLBASE, \"Y\", \"N\"),\n    BNRIND = ifelse(AVAL > BLBASE, \"Y\", \"N\"),\n    BASE = BLBASE,\n    PARAMCD = PARAMCD\n  )\n\n# Handle shift from baseline to post-baseline reference range category\nadlb_adsl <- adlb_adsl %>%\n  mutate(\n    SHIFT = case_when(\n      AVAL < BLBASE & AVAL < BLSNLO ~ \"Decrease Below\",\n      AVAL < BLBASE & AVAL >= BLSNLO ~ \"Decrease Within\",\n      AVAL > BLBASE & AVAL > BLSNHI ~ \"Increase Above\",\n      AVAL > BLBASE & AVAL <= BLSNHI ~ \"Increase Within\",\n      AVAL == BLBASE ~ \"No Change\",\n      TRUE ~ \"Other\"\n    )\n  )\n\n# Apply ADaM variable attributes and metadata per specification\nadlb_adsl <- adlb_adsl %>%\n  select(\n    USUBJID, VISNUM, VISIT, PARAMCD, PARAM, AVAL, AVALC, BASE, BLBASE, BLSNLO, BLSNHI,\n    SHIFT, ANRIND, BNRIND, TRT1P, TRT1PN, TRT1A, TRT1AN, TRTSDT, TRTENDT, RFSTDTC, RFENDTC\n  )\n\n# Define ADaM variable labels\nvar_labels <- c(\n  USUBJID = \"Unique Subject Identifier\",\n  VISNUM = \"Visit Number\",\n  VISIT = \"Visit Name\",\n  PARAMCD = \"Laboratory Test Short Name\",\n  PARAM = \"Laboratory Test Name\",\n  AVAL = \"Actual Result Value\",\n  AVALC = \"Actual Result Value as Character\",\n  BASE = \"Baseline Value\",\n  BLBASE = \"Baseline Value\",\n  BLSNLO = \"Baseline Normal Range Low\",\n  BLSNHI = \"Baseline Normal Range High\",\n  SHIFT = \"Shift from Baseline\",\n  ANRIND = \"Above Normal Range Indicator\",\n  BNRIND = \"Below Normal Range Indicator\",\n  TRT01P = \"Planned Treatment for Period 01\",\n  TRT01PN = \"Planned Treatment for Period 0"
+  },
+  "metadata": {
+    "wall_time_seconds": "21.41",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "0",
+    "completion_tokens": "0"
+  },
+  "score": {
+    "task_id": "T1.2.adam_adlbc_shift_gen.030",
+    "category": "T1",
+    "pass": false,
+    "primary": 0.25,
+    "secondary": {
+      "required_variables[]": 0.0,
+      "adlbc_shift_derivation_logic": 1.0,
+      "adlbc_shift_key_mappings": 0.0,
+      "output_format": 0.0
+    }
+  }
+}

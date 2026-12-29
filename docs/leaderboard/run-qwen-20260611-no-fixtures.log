@@ -1,0 +1,27 @@
+[1/25] T1.3.tlf_screen_gen.046  primary=0.250  pass=False
+[2/25] T1.1.sdtm_suppdm_gen.016  primary=0.250  pass=False
+[3/25] T1.2.adam_adlbc_shift_gen.030  primary=0.250  pass=False
+[4/25] T1.1.sdtm_relrec_gen.010  primary=0.250  pass=False
+[5/25] T1.3.tlf_primary_gen.035  primary=0.250  pass=False
+[6/25] T2.2.val_lb_ref_range.026  primary=0.000  pass=False
+[7/25] T2.2.val_race_ethnic.038  primary=0.000  pass=False
+[8/25] T2.1.ae_v2_review.011  primary=0.500  pass=True
+[9/25] T2.2.val_visit_consist.024  primary=0.000  pass=False
+[10/25] T2.1.dm_v2_review.010  primary=0.667  pass=True
+[11/25] T3.3.study_design.036  primary=0.000  pass=False
+[12/25] T3.3.populations.033  primary=0.000  pass=False
+[13/25] T3.2.adam_adsl_disp_extract.023  primary=0.000  pass=False
+[14/25] T3.1.sdtm_sc_extract.006  primary=0.000  pass=False
+[15/25] T3.2.adam_adadas_param_extract.026  primary=0.000  pass=False
+[16/25] T4.2.sdtm_lb_spec_doc.008  primary=0.600  pass=True
+[17/25] T4.1.tlf_medhist_doc.010  primary=0.500  pass=True
+[18/25] T4.1.tlf_exposure_doc.007  primary=0.500  pass=True
+[19/25] T4.2.adam_adsl_spec_doc.005  primary=0.600  pass=True
+[20/25] T4.3.val_quality_metrics_doc.009  primary=0.600  pass=True
+[21/25] T5.1.sdtm_ds_debug.003  primary=0.000  pass=False
+[22/25] T5.3.tlf_responder_debug.006  primary=0.000  pass=False
+[23/25] T5.2.adam_adadas_v2_debug.006  primary=0.000  pass=False
+[24/25] T5.1.sdtm_ex_debug.004  primary=0.000  pass=False
+[25/25] T5.3.tlf_ae_overview_debug.002  primary=0.000  pass=False
+
+Macro: 0.2087  (25 tasks)  -> docs/leaderboard/results-qwen2.5-coder-32b-no-fixtures-20260611.json

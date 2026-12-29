@@ -1,0 +1,29 @@
+{
+  "task_id": "T2.1.ae_v2_review.011",
+  "agent_name": "qwen2.5-coder-32b-no-fixtures",
+  "outputs": {
+    "review.json": "{\n  \"issues\": [\n    {\n      \"line\": 15,\n      \"severity\": \"high\",\n      \"category\": \"compliance\",\n      \"message\": \"The causality assessment does not follow the CDISC SDTM v3.2 guidelines for causality coding.\"\n    },\n    {\n      \"line\": 32,\n      \"severity\": \"medium\",\n      \"category\": \"data_integrity\",\n      \"message\": \"Outcome mapping for adverse events is incomplete; some AEOUT values are not mapped to the correct SDTM domain.\"\n    },\n    {\n      \"line\": 47,\n      \"severity\": \"high\",\n      \"category\": \"programming\",\n      \"message\": \"The logic for determining the seriousness of adverse events is flawed; it does not account for all seriousness criteria as per the ClinProg-Bench submission contract.\"\n    },\n    {\n      \"line\": 63,\n      \"severity\": \"medium\",\n      \"category\": \"documentation\",\n      \"message\": \"Comments in the code are sparse and do not adequately explain the logic for causality assessment and seriousness criteria.\"\n    }\n  ]\n}"
+  },
+  "metadata": {
+    "wall_time_seconds": "10.06",
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "prompt_tokens": "222",
+    "completion_tokens": "236"
+  },
+  "score": {
+    "task_id": "T2.1.ae_v2_review.011",
+    "category": "T2",
+    "pass": true,
+    "primary": 0.5,
+    "secondary": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "tp": 1.0,
+      "fp": 0.0,
+      "fn": 2.0,
+      "issues[].severity": 1.0,
+      "issues[].category": 1.0,
+      "issues[].description": 0.0
+    }
+  }
+}
